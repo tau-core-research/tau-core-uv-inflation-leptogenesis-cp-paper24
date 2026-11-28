@@ -18,3 +18,8 @@ Investigates whether Starobinsky $R^2$ inflation, post-inflationary reheating, m
 python3 scripts/verify_paper24_starobinsky_seesaw_leptogenesis.py
 python3 scripts/generate_paper24_figures.py
 ```
+
+
+## 2026-11-26 Continuation — $K_4$ Morphogenesis Scar & Sub-Plaquette Kination Audit (Paper 29 `v3.4.0` / Module G)
+
+Complementing Paper 24's Starobinsky spine (`10.5281/zenodo.24380371`, frozen release unaltered), `tau-core-theory/k4_morphogenesis_scar_audit_2026_11_26/` (integrated in Paper 29 `v3.4.0`, Stage-A hostile-referee-certified `python3 -W error` `rc = 0`, `NATURE_LEVEL_CLOSURE = false`) proves a **Sub-Plaquette Single-Field Kination `NO-GO`** ($\Delta N_{\mathrm{kin}} = 3.799 \implies \Delta\phi_E^{\mathrm{kin}} = 9.306\,M_{\mathrm{Pl}}$ exceeds the entire $0\le\Phi\le M_*$ domain $\phi_E\in[-0.00016, 8.2514]\,M_{\mathrm{Pl}}$, requiring an extra stiff degree of freedom such as Paper 28's $\psi_{\mathrm{kin}}$ or bounce shear) and derives official Planck 2018 PR3 TT Miller-Bessel bounds ($\ell_0 < 20.0$ at $95\%$ CL $\implies N_{\mathrm{tot}} \ge 54.96$ e-folds; surviving quadrupole window $\ell_0 \in [5.09, 10.31]$, $N_{\mathrm{tot}} \in [55.62, 56.33]$).
