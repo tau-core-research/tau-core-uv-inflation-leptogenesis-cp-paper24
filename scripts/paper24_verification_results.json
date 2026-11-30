@@ -1,7 +1,7 @@
 {
   "verification_suite": "Starobinsky_K4_Seesaw_and_NonThermal_Leptogenesis_v1_2_0",
   "version": "1.2.0",
-  "runtime_seconds": 18.2734,
+  "runtime_seconds": 18.4389,
   "k_added_free_parameters": 0,
   "section_0_sympy_theorems": {
     "theorem_2_2_minimal_a2_nogo": {
@@ -34,15 +34,15 @@
   },
   "section_1_inflation_and_decay_widths": {
     "scalaron_mass_M_inf_GeV": 31959191958318.297,
-    "pivot_field_phi_star_over_MPl": 5.242236597668973,
-    "pivot_conformal_factor_Omega_sq_star": 72.25982171250178,
-    "subplanckian_portal_Phi_star_over_Mstar": 0.2908797844716304,
-    "subplanckian_portal_Phi_star_over_MPl": 0.16793952186651612,
-    "sqrt_R_Jordan_pivot_GeV": 467281710900622.5,
-    "ratio_sqrt_R_Jordan_over_M_R": 0.8396968320362435,
-    "plaquette_R3_over_R2_ratio_per_c3": 2.282575866495442e-16,
-    "end_of_inflation_phi_over_MPl": 0.6146439942743064,
-    "end_of_inflation_H_end_GeV": 7722556018867.46,
+    "pivot_field_phi_star_over_MPl": 5.242236597668971,
+    "pivot_conformal_factor_Omega_sq_star": 72.25982171250172,
+    "subplanckian_portal_Phi_star_over_Mstar": 0.29087978447163026,
+    "subplanckian_portal_Phi_star_over_MPl": 0.16793952186651603,
+    "sqrt_R_Jordan_pivot_GeV": 467281710900622.3,
+    "ratio_sqrt_R_Jordan_over_M_R": 0.8396968320362431,
+    "plaquette_R3_over_R2_ratio_per_c3": 2.2825758664954407e-16,
+    "end_of_inflation_phi_over_MPl": 0.6146439942743079,
+    "end_of_inflation_H_end_GeV": 7722556018867.475,
     "Gamma_phi_to_HH_GeV": 36.499174936022264,
     "Gamma_phi_to_VV_1loop_detail": {
       "inv_alpha_Y_at_Minf": 69.45735061726742,
@@ -59,13 +59,13 @@
     "reheating_temperature_T_rh_GeV": 5132271399.481489,
     "self_consistent_pivot_efolds_N_star": 51.41246069702811,
     "H_star_pivot_GeV": 15759136293978.621,
-    "A_s_NLO_pred": 2.1011475963650644e-09,
-    "A_s_Planck2018_sigma_offset": 0.03825321216880647,
-    "n_s_NLO_pred": 0.9619894025696635,
-    "n_s_Planck2018_sigma_offset": -0.692999388175358,
-    "n_s_PlanckPR4_sigma_offset": -1.5026493575841238,
-    "tensor_to_scalar_r_NLO_pred": 0.004262618193157986,
-    "running_dns_dlnk_pred": -0.0007270667001157971,
+    "A_s_NLO_pred": 2.1011475963650243e-09,
+    "A_s_Planck2018_sigma_offset": 0.03825321216746919,
+    "n_s_NLO_pred": 0.9625057148618096,
+    "n_s_Planck2018_sigma_offset": -0.5700678900453333,
+    "n_s_PlanckPR4_sigma_offset": -1.3735712845475978,
+    "tensor_to_scalar_r_NLO_pred": 0.00403570471996761,
+    "running_dns_dlnk_pred": -0.0007270667000613962,
     "bounce_dilution_factor_exp_minus_3Nstar": 1.0364683733672967e-67
   },
   "section_2_cp_cpt_and_strong_cp": {
@@ -94,12 +94,12 @@
     "signed_1loop_CP_asymmetry_eps_1_B_minus_L": 8.470490308005477e-05,
     "N_1_rest_decay_width_GeV": 513690533.23775893,
     "N_1_nonthermal_flight_width_GeV": 183121618.38846707,
-    "peak_reheating_temperature_T_max_GeV": 2110445739576.1804,
-    "equality_temperature_T_eq_GeV": 3287019650.4447923,
+    "peak_reheating_temperature_T_max_GeV": 2110445741147.2102,
+    "equality_temperature_T_eq_GeV": 3287019650.4414268,
     "delta_N_star_4ODE_minus_instantaneous": -0.020908952426140104,
-    "ratio_M1_over_Tmax": 2.699166402947821,
+    "ratio_M1_over_Tmax": 2.6991664009385437,
     "final_Y_B_minus_L_unflavored": 2.4472572308610065e-10,
-    "fractional_washout_percent": 0.05708313420619282,
+    "fractional_washout_percent": 0.057083134205426767,
     "analytic_instantaneous_Y_B_minus_L": 2.60717106782457e-10,
     "non_instantaneous_entropy_factor_ODE_over_inst": 0.9386638495121856,
     "eta_B_symmetric_sphaleron_28_79": 6.105880228136956e-10,
@@ -109,46 +109,46 @@
     "flavored_boltzmann_check": {
       "eps_1_B_minus_L_flavors_e_mu_tau": [
         -1.6357169502996985e-05,
-        7.973348741949286e-05,
-        2.1328585163561334e-05
+        7.973348741949282e-05,
+        2.1328585163561324e-05
       ],
       "branching_projections_P1_e_mu_tau": [
         0.18969787178343983,
         0.7739185660990934,
-        0.03638356211746686
+        0.036383562117466836
       ],
       "weinberg_DeltaL2_rowsum_weights_e_mu_tau": [
-        0.030844564648653323,
+        0.030844564648653327,
         0.48457771767567387,
         0.4845777176756738
       ],
-      "max_majorana_phase_3flavor_spread_percent": 0.0066214957035989315,
+      "max_majorana_phase_3flavor_spread_percent": 0.006621495704191626,
       "two_flavor_tau_perp_regime_1e9_to_1e11_GeV": {
-        "y_bl_final_2flavor": 2.4479296275658295e-10,
-        "eta_B_sym_28_79_2flavor": 6.107557850617205e-10,
-        "relative_2flavor_shift_percent": 0.02747552224358074
+        "y_bl_final_2flavor": 2.4479296275658347e-10,
+        "eta_B_sym_28_79_2flavor": 6.107557850617217e-10,
+        "relative_2flavor_shift_percent": 0.027475522243802786
       },
       "three_flavor_e_mu_tau_regime_below_1e9_GeV": {
-        "y_bl_final_3flavor": 2.447938422351018e-10,
-        "eta_B_sym_28_79_3flavor": 6.10757979351079e-10,
-        "relative_3flavor_shift_percent": 0.02783489538498163
+        "y_bl_final_3flavor": 2.447938422351023e-10,
+        "eta_B_sym_28_79_3flavor": 6.107579793510803e-10,
+        "relative_3flavor_shift_percent": 0.02783489538518147
       }
     },
     "sensitivity_check_ln_KT_rapidity": {
       "ln_1_plus_u": 0.06968349768855582,
       "signed_eps_1_ln_KT": 8.19109223941702e-05,
-      "eta_B_sym_28_79_ln_KT": 5.90447852871333e-10
+      "eta_B_sym_28_79_ln_KT": 5.904478528713249e-10
     }
   },
   "section_4_higgs_xi_pinning_and_spontaneous_baryogenesis": {
     "conformal_Higgs_xi_1_over_6_exclusion": {
       "BR_phi_to_N1N1_at_conformal": 0.9325052726126115,
-      "eta_B_at_conformal": 5.2187328797739736e-09,
-      "Planck2018_sigma_overshoot": 1151.6832199434934
+      "eta_B_at_conformal": 5.218732879773985e-09,
+      "Planck2018_sigma_overshoot": 1151.6832199434964
     },
     "two_sigma_xi_H_pinning_interval": [
-      -0.001841941518558745,
-      0.0025636467184906027
+      -0.001841941518558303,
+      0.002563646718489178
     ],
     "weinberg_DeltaL2_decoupling_T_D_GeV": 7655424883862.067,
     "laboratory_CPT_bound_GeV": 1e-27,
@@ -161,9 +161,9 @@
         "induced_Delta_N_star_at_fixed_Minf": 0.0,
         "nonthermal_seesaw_eta_B": 6.105880228136956e-10,
         "nonthermal_seesaw_Planck_sigma": -0.3529942965760835,
-        "spontaneous_baryog_eta_B_at_c_theta_1": 8.085446045117076e-13,
-        "required_c_theta_for_Planck": 756.9155697595633,
-        "present_day_CPT_shift_mu0_GeV": 3.269875261361313e-39
+        "spontaneous_baryog_eta_B_at_c_theta_1": 8.085446045117053e-13,
+        "required_c_theta_for_Planck": 756.9155697595654,
+        "present_day_CPT_shift_mu0_GeV": 3.269875261361323e-39
       },
       {
         "xi_H": 0.16666666666666666,
@@ -171,11 +171,11 @@
         "BR_phi_to_N1N1": 0.9325052726126115,
         "T_rh_GeV": 600775085.2871199,
         "induced_Delta_N_star_at_fixed_Minf": -0.715027659247081,
-        "nonthermal_seesaw_eta_B": 5.2187328797739736e-09,
-        "nonthermal_seesaw_Planck_sigma": 1151.6832199434934,
-        "spontaneous_baryog_eta_B_at_c_theta_1": 1.108445154165544e-14,
-        "required_c_theta_for_Planck": 55212.474672301105,
-        "present_day_CPT_shift_mu0_GeV": 2.385178905843408e-37
+        "nonthermal_seesaw_eta_B": 5.218732879773985e-09,
+        "nonthermal_seesaw_Planck_sigma": 1151.6832199434964,
+        "spontaneous_baryog_eta_B_at_c_theta_1": 1.1084451541655403e-14,
+        "required_c_theta_for_Planck": 55212.474672301294,
+        "present_day_CPT_shift_mu0_GeV": 2.385178905843416e-37
       },
       {
         "xi_H": -5.0,
@@ -183,11 +183,11 @@
         "BR_phi_to_N1N1": 1.3480883737564034e-05,
         "T_rh_GeV": 158007746847.9268,
         "induced_Delta_N_star_at_fixed_Minf": 1.1423652444626953,
-        "nonthermal_seesaw_eta_B": 1.9570278562399173e-11,
-        "nonthermal_seesaw_Planck_sigma": -148.1074303594002,
-        "spontaneous_baryog_eta_B_at_c_theta_1": 7.542546176055836e-10,
-        "required_c_theta_for_Planck": 0.8113970875548928,
-        "present_day_CPT_shift_mu0_GeV": 3.505235418237137e-42
+        "nonthermal_seesaw_eta_B": 1.957027856239921e-11,
+        "nonthermal_seesaw_Planck_sigma": -148.10743035940018,
+        "spontaneous_baryog_eta_B_at_c_theta_1": 7.542546176055833e-10,
+        "required_c_theta_for_Planck": 0.8113970875548931,
+        "present_day_CPT_shift_mu0_GeV": 3.5052354182371385e-42
       },
       {
         "xi_H": -15.0,
@@ -195,11 +195,11 @@
         "BR_phi_to_N1N1": 1.5644601892207843e-06,
         "T_rh_GeV": 463826228724.2314,
         "induced_Delta_N_star_at_fixed_Minf": 1.5013205486337098,
-        "nonthermal_seesaw_eta_B": 1.312015783904499e-10,
-        "nonthermal_seesaw_Planck_sigma": -120.19960540238752,
-        "spontaneous_baryog_eta_B_at_c_theta_1": 6.296526006551807e-09,
-        "required_c_theta_for_Planck": 0.0971964539435218,
-        "present_day_CPT_shift_mu0_GeV": 4.198886810360142e-43
+        "nonthermal_seesaw_eta_B": 1.3120157839044963e-10,
+        "nonthermal_seesaw_Planck_sigma": -120.19960540238758,
+        "spontaneous_baryog_eta_B_at_c_theta_1": 6.2965260065518035e-09,
+        "required_c_theta_for_Planck": 0.09719645394352186,
+        "present_day_CPT_shift_mu0_GeV": 4.198886810360145e-43
       }
     ]
   }

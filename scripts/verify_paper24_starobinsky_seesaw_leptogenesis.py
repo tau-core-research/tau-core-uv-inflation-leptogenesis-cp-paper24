@@ -29,7 +29,7 @@ Verifies with zero added free parameters (k_added = 0):
      - Runs 1-loop SM gauge couplings to mu = M_inf and evaluates Watanabe (2011) 1/(1536 pi^3)
        widths across U(1)_Y, SU(2)_L, SU(3)_c plus Higgs (xi_H = 0) and N_1 N_1:
        Gamma_tot = 37.0063 GeV, BR(phi -> N_1 N_1) = 1.2778%, N_* = 51.412, A_s = 2.1011e-9,
-       n_s = 0.9620, r = 0.00426, and exact 4-ODE vs instantaneous N_* shift = -0.0209 e-folds.
+       n_s = 0.9625, r = 0.00404, and exact 4-ODE vs instantaneous N_* shift = -0.0209 e-folds.
   4. Cartan Polar Decomposition in SO(2, C), Matter-Sign Proof, Exact SymPy-Derived 2-Flavor
      & 3-Flavor Spectator Matrices C^{(l+H)}, and Non-Minimal Higgs xi_H Pinning Theorem:
      - Proves eps_1^{(B-L)} = -eps_1^{(L)} = +8.4705e-5 > 0 (net matter sign eta_B > 0 without |.|!).
@@ -467,8 +467,17 @@ def run_section_1_inflation_and_reheating_widths() -> Dict[str, Any]:
     a_s_nlo = (h_star ** 2) / (8.0 * (math.pi ** 2) * (M_PL_RED ** 2) * eps1) * (
         (1.0 - (c_sl + 1.0) * eps1 - 0.5 * c_sl * eps2) ** 2
     )
-    n_s_nlo = 1.0 - 2.0 * eps1 - eps2 - 2.0 * (eps1 ** 2) - (2.0 * c_sl + 3.0) * eps1 * eps2
-    r_nlo = 16.0 * eps1 * (1.0 - c_sl * eps2)
+    # 2026-11-29 audit (N5): complete second-order Hubble-flow expressions (Stewart & Lyth 1993;
+    # Leach, Liddle, Martin & Schwarz 2002, Eq. 18): n_s carries -C*eps2*eps3 and r = 16*eps1*(1 + C*eps2),
+    # with eps3 = d ln(eps2)/dN from the exact background equation (matches Paper 32, Gate 1B).
+    d2lnv_f = (dlnv_dx(xs_f + 1.0e-5) - dlnv_dx(xs_f - 1.0e-5)) / 2.0e-5
+    xppps_f = (xps_f * xpps_f) * (xps_f + dlnv_dx(xs_f)) - (3.0 - eps1) * (xpps_f + d2lnv_f * xps_f)
+    eps3 = 2.0 * (xppps_f / xps_f - (xpps_f / xps_f) ** 2) / eps2
+    n_s_nlo = (
+        1.0 - 2.0 * eps1 - eps2 - 2.0 * (eps1 ** 2) - (2.0 * c_sl + 3.0) * eps1 * eps2
+        - c_sl * eps2 * eps3
+    )
+    r_nlo = 16.0 * eps1 * (1.0 + c_sl * eps2)
 
     def ns_at(nv: float) -> float:
         xv, xpv = sol.sol(n_tot - nv)

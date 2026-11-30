@@ -17,36 +17,35 @@
 \newtheorem{corollary}[theorem]{Következmény}
 \newtheorem{remark}[theorem]{Megjegyzés}
 
-\title{\textbf{Skálainvariáns Szimpliciális \texorpdfstring{$R^2$}{R2}-Infláció, Többszektoros \texorpdfstring{$CP$}{CP}-Szerkezet\\
-és Paramétermentes Nem-Termikus Skalaron-Leptogenezis\\
-a Tetraéderes \texorpdfstring{$\mathrm{Spin}(10)$}{Spin(10)} Küszöbskáláról}\\[0.35em]
-\large Első elvekből származtatott Coleman--Weinberg szupernyom, \texorpdfstring{$\mathrm{SO}(2,\mathbb{C})$}{SO(2,C)} Casas--Ibarra geometria és négykísérletes falszifikáció (\texttt{Paper 24}, \texttt{v1.3.0})}
+\title{Egy feltételes skalaron inflációs és kettes rangú leptogenezis referenciaérték}
 
-\author{\textbf{Olcsák József}\\
+\author{\textbf{Jozsef Olcsak}\\
 \small Független kutató $\cdot$ ORCID: \href{https://orcid.org/0009-0003-7311-6522}{0009-0003-7311-6522}\\
 \small Email: \href{mailto:jolcsak@gmail.com}{jolcsak@gmail.com} $\cdot$ Kód- és adatarchívum: \href{https://doi.org/10.5281/zenodo.24380371}{doi:10.5281/zenodo.24380371}}
-\date{2026.\ november 28.\ (\texttt{v1.3.0} --- bírálói és \texttt{C19/D3} korrekciós kiadás)}
+\date{2026. november 28. (\texttt{v1.3.0} --- lektori és cikkek közötti \texttt{C19/D3} revízió)}
 
-\begin{document}
-\maketitle
-
+% Hungarian localization
 \renewcommand{\contentsname}{Tartalomjegyzék}
 \renewcommand{\figurename}{Ábra}
 \renewcommand{\tablename}{Táblázat}
 \renewcommand{\refname}{Irodalomjegyzék}
+\renewcommand{\abstractname}{Kivonat}
+\begin{document}
+\maketitle
 
 \begin{abstract}
-\noindent A Starobinsky-féle $R^2$ inflációt, az I.\ típusú seesaw neutrínótömegeket és a leptogenezist összekapcsoló standard modellek jellemzően öt--hét szabad paramétert használnak. Jelen huszonnegyedik tanulmányban (\texttt{v1.2.0}) megvizsgáljuk, hogy a teljes ultraibolya--elektrogyenge láncolat rögzített-e újonnan bevezetett szabad paraméterek nélkül ($k_{\mathrm{added}} = 0$), amint adott a négycsúcsú tetraéderes ($N=4$) szimpliciális-Clifford invariáns $u = \sqrt{N-1}/N! = \sqrt{3}/24$ és a királis $\mathrm{Spin}(10)$ seesaw-küszöb $M_R = M_*/(256\pi^2) = 5{,}565\times 10^{14}\;\mathrm{GeV}$ ($M_* = M_{\mathrm{Pl}}/\sqrt{3}$). Elsőként igazoljuk, hogy az IR direktor-gravitáció FLRW-n nem ad inflációt, a minimálisan csatolt 1-hurkos Schwinger--DeWitt $a_2(x)$ magok pedig $>3{,}34\times 10^9$-szer kisebbek a $\beta_{R^2}^{\mathrm{Star}} = 4{,}839\times 10^8$ merevségnél. Másodszor bizonyítjuk (\texttt{SymPy}), hogy az unitér mértékű kompozit $\sigma(\Phi) = (\Phi^\dagger\Phi - M_R^2)/(\sqrt{2}\,M_R)$ segédinvariáns szub-Planck-skálás ($\Phi_* = 0{,}291\,M_* = 0{,}168\,M_{\mathrm{Pl}}$, köbös plakett-korrekció $|\Delta\mathcal{L}_{R^3}/\mathcal{L}_{R^2}|_* = 2{,}28\times 10^{-16}|c_3|$) nem-minimális portálra, egységnyi Weyl-indukált vákuum-kinetikus normálásra ($Z_{\mathrm{Weyl}}(0) = 3M_*^2/M_{\mathrm{Pl}}^2 \equiv 1$) és egzakt $\frac{1}{2}M_{\mathrm{Pl}}^2(R + R^2/6m_\sigma^2)$ hatásra vezet. Einstein-keretbeli skálainvariáns renormálás (\texttt{BC-UV-CW}, I.\ preskripció) mellett az $M_R$ küszöb $d_A(N) - 2d_S(N)$ Coleman--Weinberg szupernyoma $N=3$-nál tachyonikus ($-1$), $N=4$-nél pozitív ($8 - 6 = +2$), kiejtve $\sqrt{3}$-at $M_{\mathrm{inf}}/M_{\mathrm{Pl}} = \frac{5}{12\,288\pi^3}$-ban ($M_{\mathrm{inf}} = 3{,}196\times 10^{13}\;\mathrm{GeV}$, $N_* = 51{,}41$, $A_s = 2{,}101\times 10^{-9}$ [$+0{,}04\sigma$], $n_s = 0{,}9620$, $r = 0{,}00426$). Harmadszor, a skalaron $\phi \to N_1 N_1$ bomlása ($\mathrm{BR} = 1{,}28\%$) az $\mathrm{SO}(2,\mathbb{C})$ Casas--Ibarra Cartan-felbontással $\mathbf{R}(\theta_\tau + \mathrm{i}u) = \mathbf{O}(\theta_\tau)\mathbf{H}(u)$ előjelesen pozitív $\varepsilon_1^{(B-L)} = +8{,}4705\times 10^{-5} > 0$ (nettó anyag!) aszimmetriát ad, amiből az energiamegmaradó 4-ODE rendszer $\eta_B = +6{,}106\times 10^{-10}$-et ($-0{,}35\sigma$ vs.\ \texttt{Planck 2018}), a kémiaipotenciál-alapú 2-ízes $(\alpha_\perp,\tau)$ és 3-ízes $(e,\mu,\tau)$ spektátor-rendszer pedig egyaránt $+6{,}108\times 10^{-10}$-et ($+0{,}027\text{--}0{,}028\%$ eltérés) szolgáltat, míg a konform $\xi_H = 1/6$ Higgs-csatolás $+52{,}19\times 10^{-10}$-re ($+1\,151{,}7\sigma$ kizárás) túltermeli az aszimmetriát, $\xi_H \in [-0{,}00184;\,+0{,}00256]$ ($2\sigma$) intervallumba szorítva a csatolást, fa-szinten $\bar{\theta}_{\mathrm{QCD}} = 0$ mellett.
+\noindent Egy megadott direktor-, görbületi portál- és kettes rangú seesaw referenciaértéket vizsgálunk. Az elfogadott homogén direktorszektorban nincs további lassú-gördülési forrás; a kimondott minimális anyag-hurok járulék túl kicsi a megkövetelt Starobinsky-merevséghez. A megadott portálban az segédmező-eliminálás egy $R^2$ tagot eredményez. A megadott tömegnormálás, levonási előírás és újrafűtési történet mellett a numerikus referenciaérték $n_s=0{,}9625$, $r=0{,}00404$ és $\eta_B\simeq6{,}1\times10^{-10}$. A komplex seesaw paraméter bemeneti mennyiség. Képzetes részének ellentétes választásai megőrzik a könnyű neutrínók tömegeit és keveredéseit, miközben megfordítják az ízfüggetlen bomlási forrást; ezért ez önmagában nem jósolja meg a fizikai előjelet.
 \end{abstract}
 
-\paragraph{Publikációs audit (2026.\ november 23.).}
-A Casas--Ibarra-felbontás rögzített alacsony energiás neutrínóbemenetek mellett paraméterezi a magas energiás Yukawa-mátrixok családját: algebrája önmagában nem választja ki a komplex szöget vagy annak képzetes részének előjelét (az $\eta_{\mathrm{CP}} \mapsto -\eta_{\mathrm{CP}}$ tükrözés megőrzi a könnyű neutrínótömegeket és $W_{11}$-et, miközben megfordítja az ízösszegzett bomlási forrás előjelét). A közölt barionaszimmetria ezért az elfogadott királis ágra, az UV peremfeltételekre és a reheating-előírásra feltételes (\texttt{CONDITIONAL}).
+\paragraph{Publikációs audit (2026. november 23.).}
+A Casas--Ibarra-dekompozíció a magas-energiás Yukawa-mátrixok egy családját paraméterezi rögzített alacsony-energiás neutrínó-bemenetek mellett. Algebrája nem választja ki a komplex szöget vagy képzetes részének előjelét; a közölt barion-aszimmetria feltételes az elfogadott királis ágtól, az UV határfeltételektől és az újrafűtési előírástól. Egy illeszkedő amplitúdó csak akkor független teszt, ha azt nem használták fel az inflációs skála beállítására.
 
-\paragraph{Keresztdolgozati Split-SUSY reheating és seesaw összeegyeztetés (\texttt{C19/D3} audit, 2026.\ november 28.).}
-Míg az alábbi önálló számítások a minimális Standard Modellben értékelik ki a Starobinsky-reheatinget és a nem-termikus $\phi\to N_1 N_1$ leptogenezist ($\xi_H = 0$, $N_0 = 4 \implies \Gamma_\phi^{\mathrm{tot}} = 37{,}01\;\mathrm{GeV}$, $T_{\mathrm{rh}} = 5{,}132\times 10^9\;\mathrm{GeV}$, $M_1 = 5{,}696\times 10^{12}\;\mathrm{GeV}$), az $R^2$-infláció beágyazása a Paper~30 (\texttt{v1.9.0}) túlélő Alacsony-$\tan\beta$ Split-SUSY $\mathrm{Spin}(10)$ II.~ágába ($\mathrm{MSSM}+3\nu_R$, $104$ valós skalár, bilineáris RPV gravitino-plafon $T_{\mathrm{rh}}^{\max} = 1{,}07\times 10^{11}\;\mathrm{GeV}$) az alábbi egzakt módosításokra vezet (\texttt{verify\_\allowbreak c16\_\allowbreak c19\_\allowbreak d3\_\allowbreak splitsusy\_\allowbreak starobinsky\_\allowbreak closure.py}):
-(i)~Jordan-minimális K\"ahler-keretben ($\xi_a = 0$, $\bar\xi_{\mathrm{sc}} = 0 < 0{,}1186$) a $104$ valós skalár nem-minimális Higgs-hangolás nélkül is $\Gamma_\phi^{\mathrm{tot}} = 949{,}05\;\mathrm{GeV}$-re ($26\times$ SM) emeli a bomlási szélességet, így $T_{\mathrm{rh}} = 2{,}148\times 10^{10}\;\mathrm{GeV}$, $T_{\max} = 3{,}938\times 10^{12}\;\mathrm{GeV}$, az NLO CMB pivot pedig $(N_*, n_s, r) = (51{,}890;\; 0{,}96233;\; 0{,}00419)$-re tolódik ($\Delta N_* = +0{,}478$), míg szigorú konform/no-scale SUGRA keretben ($\xi_{\mathrm{eff}} = 1/6$) a 2-testes skalárbomlások eltűnnek, és az 1-hurkos mérték-/gauginó-nyomanomália $T_{\mathrm{rh}} = 1{,}545\times 10^8\;\mathrm{GeV}$, $(N_*, n_s, r) = (50{,}244;\; 0{,}96112;\; 0{,}00446)$ értéket ad (kanonikus SUGRA 3-testes top-Yukawa bomlásokkal $T_{\mathrm{rh}} \sim 10^9\;\mathrm{GeV}$);
-(ii)~két \texttt{PROVEN NO-GO} tétel zárja ki a kiterjesztés nélküli naiv azonosítást a Paper~30 $\mathrm{PH16}_{a13,h23}$ illesztésével: a tiszta-$\overline{\mathbf{126}}_H$ II.~ágon ($M_{N_2} = 1{,}94\times 10^{10}\;\mathrm{GeV} > T_\mu^{\mathrm{eq}} \approx 7{,}25\times 10^9\;\mathrm{GeV}$) a 2-ízű $(\tau, e+\mu)$ tartomány koherens $K_{2,\perp} = 132{,}5$ kimosódása ($m_*^{\mathrm{MSSM}} = 0{,}675\;\mathrm{meV}$ $\tan\beta=2{,}5$-nél) $\eta_B = -6{,}46\times 10^{-12}$-re fordítja a csatolt $3\times 3$ sűrűségmátrix Boltzmann-hozamot, míg a $(16_F\overline{16}_H)^2/M_*$ operátor önmagában rögzített $\mathrm{PH16}_{a13,h23}$ Dirac szinguláris értékek ($\sigma(M_D) = (5{,}73\times 10^{-3};\; 0{,}773;\; 52{,}47)\;\mathrm{GeV}$) mellett zérus Casas--Ibarra $R$-szabadsággal invertálja az $M_R = -M_D^T M_\nu^{-1} M_D$ mátrixot, amelyre a Takagi--Ostrowski kongruencia-tétel univerzális $M_1 \le \sigma_2(M_D)^2/\sqrt{\Delta m_{21}^2} = 6{,}935\times 10^{10}\;\mathrm{GeV}$ plafont állít (fizikai PMNS-re $3{,}203\times 10^{10}\;\mathrm{GeV}$, $>82\times$-osan az $5{,}696\times 10^{12}\;\mathrm{GeV}$ alatt);
-(iii)~két kvantitatív \texttt{CONDITIONAL} feloldási útvonal ugyanakkor egzaktul összeegyezteti a két szektort: az \emph{I.~útvonal} a $d=5$ $(16_F\overline{16}_H)(10_H 16_H)/M_*$ Dirac-operátorral vagy szingulett kettős/inverz seesaw-val szétcsatolja $M_D$-t $M_u$-tól, megtartva a nem-termikus $M_1 = 5{,}696\times 10^{12}\;\mathrm{GeV} > T_{\max} = 3{,}880\times 10^{12}\;\mathrm{GeV}$ rendszert Split-SUSY-ban ($\xi_a = 0$, $T_{\mathrm{rh}} = 2{,}108\times 10^{10}\;\mathrm{GeV}$, $\mathrm{BR}(\phi\to\tilde N_1\tilde N_1^* + N_1 N_1) = 2{,}162\%$, fokozatos reheating-faktor $0{,}9392$, $\eta_B = +6{,}120\times 10^{-10}$ $|\varepsilon_1| = 1{,}221\times 10^{-5}$-nél, a SUSY Davidson--Ibarra korlát $0{,}93\%$-ánál), míg a \emph{II.~útvonal} $100\%$-ban rögzített $\mathrm{PH16}_{a13,h23}$ $M_D$ mellett ($(16_F\overline{16}_H)^2/M_*$, $m_1 = 0{,}923\;\mathrm{meV}$, $\sum m_\nu = 59{,}70\;\mathrm{meV}$) a 3-ízű termikus rezonáns $N_1$--$N_2$ tartományban ($M_1 \approx M_2 = 5{,}638\times 10^8\;\mathrm{GeV}$, $\delta_{12} = 1{,}752\times 10^{-4}$, $\Delta M/\Gamma_1 = 123{,}4 \gg 1$) éri el a Planck $\eta_B = +6{,}120\times 10^{-10}$ értéket.
+\paragraph{Cikkek közötti Split-SUSY újrafűtési és seesaw egyeztetés (\texttt{C19/D3} audit, 2026. november 28.).}
+Míg az alábbi önálló számítások a Starobinsky-újrafűtést és a kettes rangú nem-termikus $\phi\to N_1 N_1$ leptogenezist a minimális Standard Modellben értékelik ki ($\xi_H = 0$, $N_0 = 4 \implies \Gamma_\phi^{\mathrm{tot}} = 37{,}01\;\mathrm{GeV}$, $T_{\mathrm{rh}} = 5{,}132\times 10^9\;\mathrm{GeV}$, $M_1 = 5{,}696\times 10^{12}\;\mathrm{GeV}$), az $R^2$ infláció beágyazása a 30. cikk (\texttt{v1.9.0}, $\mathrm{MSSM}+3\nu_R$, $104$ valós skalár, bilineáris RPV gravitino-plafon $T_{\mathrm{rh}}^{\max} = 1{,}07\times 10^{11}\;\mathrm{GeV}$) fennmaradó Alacsony-$\tan\beta$ Split-SUSY $\mathrm{Spin}(10)$ ágába a következőképpen módosítja az újrafűtést és a seesaw illesztést (\texttt{verify\_\allowbreak c16\_\allowbreak c19\_\allowbreak d3\_\allowbreak splitsusy\_\allowbreak starobinsky\_\allowbreak closure.py}):
+(i)~a Jordan-minimális K\"ahler-keretben ($\xi_a = 0$, $\bar\xi_{\mathrm{sc}} = 0 < 0{,}1186$) a $104$ valós skalár $\Gamma_\phi^{\mathrm{tot}}$-ot $949{,}05\;\mathrm{GeV}$-re emeli ($26\times$ a SM-hez képest, nem-minimális Higgs-hangolás nélkül), ami $T_{\mathrm{rh}} = 2{,}148\times 10^{10}\;\mathrm{GeV}$-et, $T_{\max} = 3{,}938\times 10^{12}\;\mathrm{GeV}$-et ad, és az NLO CMB-pivotot $(N_*, n_s, r) = (51{,}890,\; 0{,}96284,\; 0{,}00397)$-ra tolja el ($\Delta N_* = +0{,}478$), míg a szigorú konform/no-scale SUGRA ($\xi_{\mathrm{eff}} = 1/6$) elnyomja a 2-testes skalárbomlásokat, és 1-hurkú mérték-/gaugino-anomália-újrafűtést eredményez $T_{\mathrm{rh}} = 1{,}545\times 10^8\;\mathrm{GeV}$, $(N_*, n_s, r) = (50{,}244,\; 0{,}96166,\; 0{,}00422)$ (a kanonikus SUGRA 3-testes top-Yukawa bomlások $T_{\mathrm{rh}} \sim 10^9\;\mathrm{GeV}$-et adnak);
+(ii)~két \texttt{PROVEN NO-GO} tétel zárja ki a 30. cikk $\mathrm{PH16}_{a13,h23}$ illesztésével való naiv, nem-kiterjesztett azonosításokat: a tiszta-$\overline{\mathbf{126}}_H$ II. ág ($M_{N_2} = 1{,}94\times 10^{10}\;\mathrm{GeV} > T_\mu^{\mathrm{eq}} \approx 7{,}25\times 10^9\;\mathrm{GeV}$) a 2-ízű $(\tau, e+\mu)$ rezsimben helyezkedik el, ahol a koherens kimosódás $K_{2,\perp} = 132{,}5$ ($m_*^{\mathrm{MSSM}} = 0{,}675\;\mathrm{meV}$ $\tan\beta=2{,}5$ mellett) megfordítja a csatolt $3\times 3$ sűrűségmátrix Boltzmann-hozamot $\eta_B = -6{,}46\times 10^{-12}$-re, míg a $(16_F\overline{16}_H)^2/M_*$ önmagában való hozzáadása rögzített $\mathrm{PH16}_{a13,h23}$ Dirac-szinguláris értékek mellett $\sigma(M_D) = (5{,}73\times 10^{-3},\; 0{,}773,\; 52{,}47)\;\mathrm{GeV}$ egyedi módon invertálja $M_R = -M_D^T M_\nu^{-1} M_D$-t nulla Casas--Ibarra $R$-mátrix szabadsággal, és engedelmeskedik az egyetemes Takagi--Ostrowski kongruencia-plafonnak $M_1 \le \sigma_2(M_D)^2/\sqrt{\Delta m_{21}^2} = 6{,}935\times 10^{10}\;\mathrm{GeV}$ ($3{,}203\times 10^{10}\;\mathrm{GeV}$ a fizikai PMNS-re), ami $>82\times$ alacsonyabb, mint a \eqref{eq:M1} egyenlet; és
+(iii)~két \texttt{CONDITIONAL} útvonal egyezteti mennyiségileg mindkét szektort: az \emph{I. útvonal} leválasztja $M_D$-t $M_u$-ról a $d=5$ Dirac-operátoron $(16_F\overline{16}_H)(10_H 16_H)/M_*$ keresztül vagy szingulett dupla/inverz seesaw révén, megőrizve $M_1 = 5{,}696\times 10^{12}\;\mathrm{GeV} > T_{\max} = 3{,}880\times 10^{12}\;\mathrm{GeV}$-et Split-SUSY-ban ($\xi_a = 0$, $T_{\mathrm{rh}} = 2{,}108\times 10^{10}\;\mathrm{GeV}$, $\mathrm{BR}(\phi\to\tilde N_1\tilde N_1^* + N_1 N_1) = 2{,}162\%$, fokozatos-újrafűtési tényező $0{,}9392$), és illesztve $\eta_B = +6{,}120\times 10^{-10}$-et $|\varepsilon_1| = 1{,}221\times 10^{-5}$ mellett ($0{,}93\%$-a a SUSY Davidson--Ibarra-korlátnak), míg a \emph{II. útvonal} $100\%$-ban megtartja a rögzített $\mathrm{PH16}_{a13,h23}$ $M_D$-t a $(16_F\overline{16}_H)^2/M_*$ révén ($m_1 = 0{,}923\;\mathrm{meV}$, $\sum m_\nu = 59{,}70\;\mathrm{meV}$) a 3-ízű termikus rezonáns $N_1$--$N_2$ rezsimben $M_1 \approx M_2 = 5{,}638\times 10^8\;\mathrm{GeV}$-nél, $\delta_{12} = 1{,}752\times 10^{-4}$ ($\Delta M/\Gamma_1 = 123{,}4 \gg 1$), ami $\eta_B = +6{,}120\times 10^{-10}$-et eredményez.
+
 
 \tableofcontents
 \vspace{0.4em}
@@ -54,78 +53,152 @@ Míg az alábbi önálló számítások a minimális Standard Modellben értéke
 \vspace{0.8em}
 
 % =============================================================================
-\section{Bevezetés és Szimpliciális Alapskálák}
+\section{Bevezetés}
 \label{sec:intro}
 % =============================================================================
 
-A Starobinsky-féle kvadratikus görbületi infláció \cite{Starobinsky1980,MukhanovChibisov1981} és az I.\ típusú seesaw leptogenezis \cite{FukugitaYanagida1986,BuchmullerDiBariPlumacher2005} természetes egységet alkot a $\phi \to N_1 N_1$ nem-termikus bomlási csatornán keresztül \cite{GorbunovPanin2011,Watanabe2011,GorbunovTokareva2013}. A társtanulmányokban \cite{Olcsak2026Zenodo} a négycsúcsú $K_4$ szimplexből ($N=4$) egyetlen spektrális kvantum rögzült:
+A Standard Modell (SM) és az Általános Relativitáselmélet (GR) két legjobban motivált ultraibolya kiterjesztése a Starobinsky-féle kvadratikus görbületi infláció \cite{Starobinsky1980,MukhanovChibisov1981} és az I-es típusú seesaw leptogenezis \cite{FukugitaYanagida1986,BuchmullerDiBariPlumacher2005}. A Starobinsky-féle $\mathcal{L} = \frac{1}{2}M_{\mathrm{Pl}}^2(R + R^2/6M_{\mathrm{inf}}^2)$ hatás nem igényel a szkalaron tömegén, $M_{\mathrm{inf}} \simeq 3\times 10^{13}\;\mathrm{GeV}$, túl semmilyen lassú-gördülésű potenciálparamétert, jól a \texttt{Planck} + \texttt{BICEP/Keck} $(n_s, r)$ konfidenciatartományán belül helyezkedik el \cite{Planck2018Inflation,BICEPKeck2021}, és univerzális nyomcsatolásokon keresztül fűti újra a Világegyetemet, beleértve a nem-termikus jobbkezes Majorana-neutrínó pár bomlást $\phi \to N_1 N_1$, valahányszor $M_1 < M_{\mathrm{inf}}/2$ \cite{GorbunovPanin2011,Watanabe2011,GorbunovTokareva2013}.
+
+Mindazonáltal a Starobinsky-infláció és az I-es típusú seesaw leptogenezis hagyományos megvalósításai három strukturális rejtélyt hagynak nyitva, melyeket öttől hét szabad paraméter irányít:
+\begin{enumerate}[label=(\arabic*),leftmargin=1.8em,itemsep=2pt]
+\item \emph{A görbületi merevségi rejtély:} Miért nagyobb a dimenziótlan $R^2$ csatolás, $\beta_{R^2} = M_{\mathrm{Pl}}^2 / (12 M_{\mathrm{inf}}^2) \simeq 4{,}8\times 10^8$, több mint kilenc nagyságrenddel a minimális 1-hurkú nyomanomáliáknál, rögzítve ezzel $M_{\mathrm{inf}}/M_{\mathrm{Pl}} \simeq 1{,}31\times 10^{-5}$ értékét?
+\item \emph{A kinematikai kapu és washout rejtély:} Miért fekszik a legkönnyebb Majorana-állapot, $M_1$, $M_{\mathrm{inf}}/2 \simeq 1{,}6\times 10^{13}\;\mathrm{GeV}$ alatt, miközben $M_{2,3}$ efölött helyezkedik el, egyidejűleg megnyitva a $\phi \to N_1 N_1$ csatornát és elnyomva a termikus washoutot ($M_1 > T_{\max}$)?
+\item \emph{A többszektoros $CP$ rejtély:} Miért sérül erősen a $CP$ a leptonikus oszcillációkban ($\delta_{\mathrm{CP}}^{\mathrm{PMNS}} \sim -\pi/2$) és a seesaw bomlásokban ($\operatorname{Im}z \neq 0$, ami anyag-többletet, $\eta_B > 0$, eredményez antianyag helyett), ugyanakkor $< 10^{-10}$ pontossággal megmarad a kvantumszíndinamikában ($\bar{\theta}_{\mathrm{QCD}} \simeq 0$) megfigyelt axionok nélkül \cite{Abel2020nEDM}?
+\end{enumerate}
+
+Kísérő matematikai-fizikai tanulmányokban \cite{Olcsak2026Zenodo} az alacsony energiás gravitációs és mérték-Yukawa konstansokat a négy-csúcsú tetraéderes teljes gráfból, $K_4$ ($N = 4$), vezettük le, amelyet egységnyomú Clifford-projektorokkal láttunk el $\mathrm{Cl}(3,1)$-ben és királis $\mathrm{Spin}(10)$ spinor-reprezentációkban. Ez a diszkrét geometria egyetlen fundamentális spektrális kvantumot rögzít:
 \begin{equation}
 u := \frac{\sqrt{N - 1}}{N!}\Bigg|_{N=4} = \frac{\sqrt{3}}{24} = 0{,}0721687836,
+\label{eq:u-generator}
 \end{equation}
-amely meghatározza az $r_{\mathrm{seed}} = 1/4$, $\alpha_{\mathrm{trace}} = 5u = \frac{5\sqrt{3}}{24}$, $K_T = 1 + u$, $\ell_* = \sqrt{24\pi}\,\ell_P$ ($M_* = M_{\mathrm{Pl}}/\sqrt{3} = 1{,}406035\times 10^{18}\;\mathrm{GeV}$) és $M_R = \frac{r_{\mathrm{seed}}^2}{16\pi^2}M_* = 5{,}56489\times 10^{14}\;\mathrm{GeV}$ skálákat ($k=0$).
+amely meghatározza a projektor nyomnormáját, $r_{\mathrm{seed}} = 1/N = 1/4$, a pozitív longitudinális defektus sajátértékét, $\alpha_{\mathrm{trace}} = (N+1)u = \frac{5\sqrt{3}}{24} = 0{,}3608439$, a tangenciális kinetikus merevséget, $K_T = 1 + u$, a szimpliciális plakett-hosszt, $\ell_* = \sqrt{N!\,\pi}\,\ell_P = \sqrt{24\pi}\,\ell_P$ (innen a plakett-tömeg, $M_* = E_{\mathrm{Pl}}/\sqrt{24\pi} \equiv M_{\mathrm{Pl}}/\sqrt{3} = 1{,}406035\times 10^{18}\;\mathrm{GeV}$, ahol $M_{\mathrm{Pl}} = E_{\mathrm{Pl}}/\sqrt{8\pi} = 2{,}435323\times 10^{18}\;\mathrm{GeV}$), valamint az 1-hurkú Passarino--Veltman seesaw küszöböt, $M_R = \frac{r_{\mathrm{seed}}^2}{16\pi^2}M_* = 5{,}56489\times 10^{14}\;\mathrm{GeV}$, nulla folytonos szabad paraméterrel ($k = 0$).
 
-A $P_\perp = \mathbf{I}_4 - \frac{1}{4}\mathbf{1}_4\mathbf{1}_4^T$ projektor által kijelölt $V_3 = P_\perp(\mathbb{R}^4)$ altéren ($d_S = 3$, $d_A = \dim\mathfrak{su}(V_3) = 8$, $d_{\mathrm{Weyl}} = 48$) az Osterwalder--Schrader reflexiós determináns $D_{\mathrm{OS}}(\nu) = 4|\nu|/(|\nu|+1)^2$ kiejti a $\nu=0$ null-módust ($m_1 = 0$), így a rang-2 seesaw nehéz tömegei:
+Itt azt teszteljük, hogy ezek az előre befagyasztott invariánsok lezárják-e a primordiális inflációt, az újrafűtést, a többszektoros $CP/CPT$ szimmetriát és a $\eta_B$ barionaszimmetriát \emph{nulla hozzáadott szabad paraméterrel} ($k_{\mathrm{added}} = 0$), explicit módon megkülönböztetve a feltétel nélküli no-go tételeket a skálainvariáns ultraibolya határfeltétel, a \texttt{BC-UV-CW}, által irányított feltételes kvantumtérelméleti levezetésektől.
+
+% =============================================================================
+\section{Szimpliciális Skálahierarchia és Egzakt Infravörös/Ultraibolya No-Go Tételek}
+\label{sec:nogo}
+% =============================================================================
+
+\subsection{Befagyasztott Rangú-2 Seesaw Spektrum \texorpdfstring{$N = 4$}{N = 4}-ből}
+
+Legyen $P_\perp = \mathbf{I}_4 - \frac{1}{4}\mathbf{1}_4\mathbf{1}_4^T$ a kitüntetett temporális óra-csúcsra, $v_0$, transzverzális, háromdimenziós zéró-összegű csúcs-altérre, $V_3 = P_\perp(\mathbb{R}^4)$, vonatkozó ortogonális projektor ($d_S = \dim V_3 = N - 1 = 3$). Speciális-unitér orientációs algebrájának dimenziója $d_A = \dim\mathfrak{su}(V_3) = (N-1)^2 - 1 = 8$, és az $\mathrm{Spin}(10) \subset \mathrm{Cl}(10)$ három királis $\mathbf{16}_L$ generációja $d_{\mathrm{Weyl}} = 16\,d_S = 2\,d_S d_A = 48$ kétkomponensű Weyl-spinort feszít ki. A $\nu$ királis orientációs indexre a $2\times 2$ Osterwalder--Schrader reflexió-pozitivitási determináns, $D_{\mathrm{OS}}(\nu) = 4|\nu|/(|\nu|+1)^2$, azonosan eltűnik az irányítatlan nullmódon ($D_{\mathrm{OS}}(0) = 0 \implies m_1 = 0$), és egyedi, egységnyi kapacitású maximumát $|\nu| = 1$-nél éri el, $D_{\mathrm{OS}}(\nu) = 1$. A nullmód kivetítése az aktív I-es típusú seesaw szektort rang $2$-re redukálja, a nehéz Majorana sajátállapotokkal:
 \begin{align}
-M_2 &\equiv M_{R,3} = \frac{M_R}{3} = 1{,}85496\times 10^{14}\;\mathrm{GeV}, \qquad
-\eta_{\mathrm{seesaw}} = \frac{(8\sqrt{3}-9)^2}{768} = 0{,}03070922, \nonumber\\
-M_1 &= \eta_{\mathrm{seesaw}}M_2 = 5{,}69644\times 10^{12}\;\mathrm{GeV}, \qquad
-(m_1, m_2, m_3) = (0,\;8{,}831,\;50{,}361)\;\mathrm{meV}\;\text{\cite{Esteban2024NuFIT6}}.
+M_2 &\equiv M_{R,3} = \frac{M_R}{3} = \frac{r_{\mathrm{seed}}^2}{48\pi^2}\,M_* = 1{,}85496\times 10^{14}\;\mathrm{GeV}, \label{eq:M2}\\
+\eta_{\mathrm{seesaw}} &= \frac{(192u - 9)^2}{768} = \frac{(8\sqrt{3} - 9)^2}{768} = 0{,}0307092236, \label{eq:eta-seesaw}\\
+M_1 &= \eta_{\mathrm{seesaw}}\,M_2 = 5{,}69644\times 10^{12}\;\mathrm{GeV}, \label{eq:M1}
 \end{align}
+és normál-rendezett könnyű neutrínó sajátértékek $(m_1, m_2, m_3) = (0,\;8{,}83118,\;50{,}36070)\;\mathrm{meV}$ ($\Delta m_{31}^2 = 2{,}5362\times 10^{-3}\;\mathrm{eV}^2$, $+0{,}93\sigma$ a \texttt{NuFIT 6.0}-hoz képest \cite{Esteban2024NuFIT6}; $\sum m_\nu = 59{,}19\;\mathrm{meV}$).
 
-\begin{proposition}[Homogén FLRW Vektor-Direktor No-Go]
+\subsection{Infravörös Vektor-Direktor FLRW No-Go és Minimális 1-Hurkú Hőmag No-Go}
+
+\begin{proposition}[Homogén FLRW Vektor-Direktor Infláció No-Go]
 \label{prop:ir-nogo}
-Sík FLRW háttéren az időszerű $A_\mu = (-1,\mathbf{0})$ direktor-mezőre ($-\frac{1}{4}M_{\mathrm{Pl}}^2 K_B F_{\mu\nu}F^{\mu\nu}$) $F_{\mu\nu} \equiv 0$, $h^{\mu\nu}\partial_\mu\phi_N \equiv 0$ és $\nabla_\mu A^\mu = 3H(t)$, így $G_{\mathrm{cosmo}} = G_N/(1 + \frac{3}{2}c_2^{\mathrm{reg}})$ ($|\Delta G_{\mathrm{cosmo}}/G_N| \le 1{,}5\times 10^{-4}$ BBN alatt $c_2^{\mathrm{reg}} \le 10^{-4}$-re, ill.\ $2{,}583\times 10^{-10}$ a rögzített $c_2^{\mathrm{reg}} = (M_{\mathrm{inf}}/M_{\mathrm{Pl}})^2 = 1{,}722\times 10^{-10}$ értéknél), dinamikus inflaton nélkül.
+Tekintsük az alacsony-energiás kovariáns egységnyi időszerű vektor-direktor hatást egy térben lapos FLRW metrikán $\mathrm{d}s^2 = -\mathrm{d}t^2 + a(t)^2\mathrm{d}\mathbf{x}^2$,
+\begin{equation}
+\mathcal{L}_{\mathrm{IR}} = \frac{M_{\mathrm{Pl}}^2}{2}R - \frac{M_{\mathrm{Pl}}^2 K_B}{4}F_{\mu\nu}F^{\mu\nu} - \frac{M_{\mathrm{Pl}}^2 c_2^{\mathrm{reg}}}{2}(\nabla_\mu A^\mu)^2 + \lambda_{\mathrm{ae}}(A_\mu A^\mu + 1) + \mathcal{L}_{\mathrm{QM}}(\phi_N, h^{\mu\nu}\partial_\mu\phi_N),
+\end{equation}
+ahol $A_\mu$ egy egységnyi időszerű négyesvektor, melyet a $\lambda_{\mathrm{ae}}$ Lagrange-multiplikátor kényszerít, $F_{\mu\nu} = \nabla_\mu A_\nu - \nabla_\nu A_\mu$ dimenziótlan transzverz merevséggel $K_B > 0$, $c_2^{\mathrm{reg}} > 0$ a divergencia-regulátor csatolás, és $\mathcal{L}_{\mathrm{QM}}$ a kvázi-lineáris módosított newtoni potenciál funkcionál, amely kizárólag a $h^{\mu\nu}\partial_\mu\phi_N$ térbeli gradiensektől függ ($h^{\mu\nu} = g^{\mu\nu} + A^\mu A^\nu$). Bármely homogén izotrop háttéren $A_\mu = (-1, \mathbf{0})$, $F_{\mu\nu} \equiv 0$, $h^{\mu\nu}\partial_\mu\phi_N \equiv 0$, és $\nabla_\mu A^\mu = 3H(t)$, ami a következőt adja
+\begin{equation}
+3 M_{\mathrm{Pl}}^2\left(1 + \frac{3}{2}c_2^{\mathrm{reg}}\right) H^2 = \rho_{\mathrm{matter}} \iff G_{\mathrm{cosmo}} = \frac{G_N}{1 + \frac{3}{2}c_2^{\mathrm{reg}}}.
+\label{eq:g-cosmo}
+\end{equation}
+Ebből következik, hogy $\mathcal{L}_{\mathrm{IR}}$ nem tartalmaz dinamikus skalár inflatont FLRW-n, és nem képes hajtani a lassú-gördülésű inflációt, miközben $c_2^{\mathrm{reg}} \le 10^{-4}$ garantálja, hogy $|\Delta G_{\mathrm{cosmo}}/G_N| \le 1{,}5\times 10^{-4} \ll 10^{-2}$ az Ősrobbanás utáni Nukleoszintézis (BBN) során ($|\Delta G_{\mathrm{cosmo}}/G_N| = 2{,}583\times 10^{-10}$ a rögzített merevségnél $c_2^{\mathrm{reg}} = (M_{\mathrm{inf}}/M_{\mathrm{Pl}})^2 = 1{,}722\times 10^{-10}$).
 \end{proposition}
 
-\begin{theorem}[Minimális 1-Hurkos Schwinger--DeWitt \texorpdfstring{$a_2(x)$}{a2(x)} No-Go]
+\begin{theorem}[Minimális 1-Hurkos Schwinger--DeWitt \texorpdfstring{$a_2(x)$}{a2(x)} Görbületi No-Go]
 \label{thm:a2-nogo}
-A $\Gamma_E^{(1)} = +\frac{1}{2}\operatorname{Tr}\ln D$ funkcionáldeterminánsból valós skalárokra $\Delta\mathcal{L}_{\mathrm{1\text{-}loop}}^{(0)} = (32\pi^2)^{-1}a_2(x)\ln(M_*^2/M_R^2)$ ($a_2 \supset \frac{1}{2}(\xi-\frac{1}{6})^2 R^2$) \cite{BirrellDavies1982}: (a) tömegtelen $s=1/2, 1$ mezőkre explicit \texttt{SymPy} DeWitt--Lichnerowicz kifejtés szerint $a_2^{(1/2)} = \frac{1}{40}C^2 - \frac{11}{720}E_4$ és $a_2^{(1)} = \frac{1}{10}C^2 - \frac{31}{180}E_4$, így a lokális $R^2$ együttható azonosan nulla ($\Delta\beta_{R^2} \equiv 0$); (b) minimális ($\xi=0$) skalárokra $\Delta\beta_{R^2}^{(0)}(0) = \frac{N_0}{2\,304\pi^2}\ln(256\pi^2)^2 = 6{,}891\times 10^{-4}N_0 \le 0{,}1447$ ($N_0 \le 210$), ami $>3{,}34\times 10^9$-szer kisebb $\beta_{R^2}^{\mathrm{Star}} = 4{,}839\times 10^8$-nál.
-\end{theorem}
-
-% =============================================================================
-\section{Kompozit Plakett-Portál, \texorpdfstring{$N = 4$}{N = 4} Szupernyom és CMB Előrejelzések}
-\label{sec:inflation}
-% =============================================================================
-
-A nyommentes $T_{\mathrm{def}}^{(15)}$ operátor $4\times 4$-es Schur-redukált mátrixa $\operatorname{spec}(T_{\mathrm{def}}) = \{+5u, -3u, -u, -u\}$ spektrummal rendelkezik ($\lambda_+ = \alpha_{\mathrm{trace}} = 5u$, $T_{\mathrm{def}}|_{(3,4)} = -u\,\mathbf{I}_2$). Ha egy lineáris $\sigma$ mező közvetlenül $M_B = M_R + \alpha_{\mathrm{trace}}\sigma$ szerint csatolódna, a $\sigma_* \simeq 87{,}3\,M_{\mathrm{Pl}}$ nyeregpont szuper-Planck-skálás $\sigma^4\ln\sigma$ elszállást okozna; az unitér mértékű $\sigma(\Phi) := (\Phi^\dagger\Phi - M_R^2)/(\sqrt{2}\,M_R)$ kompozit invariáns viszont végig szub-plakett tartományban tartja a mezőt.
-
-\begin{theorem}[Kompozit Plakett-Portál, \texorpdfstring{$\sqrt{3}$}{sqrt(3)}-Kiesés és \texorpdfstring{$N = 4$}{N = 4} Coleman--Weinberg Szupernyom]
-\label{thm:scalaron}
-Az unitér mértékű $\Phi = M_R + \frac{1}{\sqrt{2}}\varphi$ seesaw szingulett kompozit portálja ($M_* = M_{\mathrm{Pl}}/\sqrt{3}$, $\xi_\Phi = M_*/M_R = 256\pi^2$, $\lambda_\Phi = m_\sigma^2/M_R^2$, $Z_\Phi^{\mathrm{bare}} = 0$):
-\begin{equation}
-\mathcal{L}_{\mathrm{HS}}(\Phi, g) = \frac{M_{\mathrm{Pl}}^2}{2}R + \frac{M_*}{\sqrt{2}}\sigma(\Phi)R - \frac{1}{2}m_\sigma^2\sigma(\Phi)^2 \equiv \frac{1}{2}\Bigl[M_{\mathrm{Pl}}^2 + \xi_\Phi(\Phi^\dagger\Phi - M_R^2)\Bigr]R - \frac{\lambda_\Phi}{4}(\Phi^\dagger\Phi - M_R^2)^2.
-\end{equation}
-A \texttt{BC-UV-CW} peremfeltétel ($m_{\sigma,0}^2(M_*)=0$; $\mu_J^2 = M_R^2\Omega^2$ Einstein-keretbeli I.\ preskripció \cite{ShaposhnikovZenhausern2009}) mellett (\texttt{SymPy}-igazolással):
+$D = 4$ görbült téridőben tekintsünk $N_0$ valós skalárt ($D = -\Box + \xi R$, megfelelve $-\frac{1}{2}\xi R\phi^2$-nek), $N_{1/2}$ tömeg nélküli kétkomponensű Weyl-fermiont, és $N_1$ Yang--Mills mértékvektort, integrálva $\mu_{\mathrm{UV}} = M_*$ és $\mu_{\mathrm{IR}} = M_R$ között. A funkcionáldeterminánsból $\Gamma_E^{(1)} = +\frac{1}{2}\operatorname{Tr}\ln D$, az 1-hurkos Lorentz-féle Schwinger--DeWitt Lagrange-eltolás valós skalárokra $\Delta\mathcal{L}_{\mathrm{1\text{-}loop}}^{(0)} = (32\pi^2)^{-1} a_2(x)\ln(M_*^2/M_R^2)$, ahol $a_2(x) \supset \frac{1}{2}(\xi - \frac{1}{6})^2 R^2$ \cite{BirrellDavies1982}:
 \begin{enumerate}[label=(\alph*),leftmargin=1.8em,itemsep=2pt]
-\item $n_{\mathrm{eff}}^{\mathrm{STr}}(N) = d_A(N) - 2d_S(N) = -1$ ($N=3$, tachyonikus) és $\mathbf{+2}$ ($N=4$, $8-6=+2$, stabil), amiből $V_{\mathrm{CW}}(0) = V_{\mathrm{CW}}'(0) = 0$ és $m_\sigma^2 = V_{\mathrm{CW}}''(0) = \frac{\alpha_{\mathrm{trace}}^2}{4\pi^2}M_R^2$ \cite{ColemanWeinberg1973,GildenerWeinberg1976}.
-\item Segédmezős határesetben ($Z_\Phi^{\mathrm{bare}} = 0$) a Weyl-keveredés egzakt egységnyi vákuum-kinetikus normálást indukál ($Z_{\mathrm{Weyl}}(0) = 3M_*^2/M_{\mathrm{Pl}}^2 \equiv 1$, $\mathrm{d}\phi/\mathrm{d}\varphi|_0 \equiv 1$), $\mathcal{L}_{\mathrm{eff}} = \frac{1}{2}M_{\mathrm{Pl}}^2(R + R^2/6m_\sigma^2)$ ($M_{\mathrm{inf}} \equiv m_\sigma$), a pivotnál ($\Omega_*^2 = 72{,}26$) $\Phi_* = 0{,}291\,M_* = 0{,}168\,M_{\mathrm{Pl}}$, $\sqrt{R_{J,*}} = 0{,}840\,M_R$, a magasabb rendű $\frac{c_3}{M_*^2}R^3$ plakett-tag elnyomása $|\Delta\mathcal{L}_{R^3}/\mathcal{L}_{R^2}|_* = 2{,}283\times 10^{-16}|c_3| \ll 1$, az irracionális $\sqrt{3}$ pedig kiesik:
+\item A tömeg nélküli spin-$1/2$ Weyl-spinorok és spin-$1$ mértékbozonok (Feynman-mértékű vektor mínusz két Faddeev--Popov-szellem) klasszikusan Weyl-invariánsak $D = 4$-ben; az explicit \texttt{SymPy} DeWitt--Lichnerowicz-kifejtés megerősíti, hogy $a_2^{(1/2)} = \frac{1}{40}C_{\mu\nu\rho\sigma}C^{\mu\nu\rho\sigma} - \frac{11}{720}E_4$ és $a_2^{(1)} = \frac{1}{10}C_{\mu\nu\rho\sigma}C^{\mu\nu\rho\sigma} - \frac{31}{180}E_4$ (teljes deriváltakig $\Box R$), ami \textbf{azonosan nulla} járulékot ad a lokális $R^2$-hez: $\Delta\beta_{R^2}^{(1/2)} = \Delta\beta_{R^2}^{(1)} \equiv 0$.
+\item A minimálisan csatolt valós skalárok ($\xi = 0$) járuléka
 \begin{equation}
-\boxed{\frac{M_{\mathrm{inf}}}{M_{\mathrm{Pl}}} = \frac{N + 1}{32\,\pi^3\,N!\,N^2}\Bigg|_{N=4} = \frac{5}{12\,288\,\pi^3} = 1{,}3123183\times 10^{-5}, \qquad M_{\mathrm{inf}} = 3{,}19592\times 10^{13}\;\mathrm{GeV}.}
+\Delta\beta_{R^2}^{(0)}(\xi = 0) = \frac{N_0}{32\pi^2}\cdot\frac{1}{2}\left(0 - \frac{1}{6}\right)^2\ln\frac{M_*^2}{M_R^2} = \frac{N_0}{2\,304\,\pi^2}\ln(256\pi^2)^2 = 6{,}891\times 10^{-4}\,N_0.
 \end{equation}
+Még $N_0 = 15$ esetén is ($\Delta\beta_{R^2} = 0{,}0103$), vagy egy teljes $\mathrm{Spin}(10)$ skalárszektor esetén $N_0 = 210$ ($\Delta\beta_{R^2} = 0{,}1447$), a minimális 1-hurkos anyaghurkok elmaradnak $\beta_{R^2}^{\mathrm{Star}} \simeq 4{,}839\times 10^8$-tól egy $\mathbf{3{,}34\times 10^9}$-et meghaladó faktorral.
 \end{enumerate}
 \end{theorem}
 
-Minimális Higgs-csatolásnál ($\xi_H = 0$) az egzakt bomlási szélességek ($\mathrm{U}(1)_Y \times \mathrm{SU}(2)_L \times \mathrm{SU}(3)_c$ 1-hurkos nyomanomáliával \cite{Watanabe2011}): $\Gamma(\phi\to HH) = 36{,}499\;\mathrm{GeV}$, $\Gamma_{\mathrm{1\text{-}loop}}(\phi\to VV) = 0{,}034\;\mathrm{GeV}$, $\Gamma(\phi\to N_1 N_1) = 0{,}473\;\mathrm{GeV}$, összesen $\Gamma_\phi^{\mathrm{tot}} = 37{,}006\;\mathrm{GeV}$ ($\mathrm{BR}_{N_1} = 1{,}2778\%$, $T_{\mathrm{rh}} = 5{,}132\times 10^9\;\mathrm{GeV}$; a 4-ODE integrációban $\rho_\phi = \rho_r$ egyenlőség $T_{\mathrm{eq}} = 3{,}287\times 10^9\;\mathrm{GeV}$-nél áll be, $\Delta N_* = -0{,}0209$ eltolással). A \ref{tab:hu-cmb}.\ Táblázat és az \ref{fig:hu-inf}.\ Ábra foglalja össze az NLO eredményeket \cite{LiddleLeach2003,StewartLyth1993}; megjegyzendő, hogy míg a paramétermentes I.\ preskripció $n_s = 0{,}9620$-at ad (\texttt{Planck 2018}: $-0{,}69\sigma$; \texttt{ACT DR6}: $-4{,}00\sigma$), a 2025-ös \texttt{ACT DR6} magasabb $n_s = 0{,}974 \pm 0{,}003$ értékére \cite{ACTDR6_2025} a 28.\ tanulmány (\texttt{v4.3.0}) négyterminálos auditja háromágú II.\ preskripciós No-Go tételt bizonyít ($y_N^2 = 2\alpha_{\mathrm{OCSR}}^2$, $\gamma_\Phi$ kiesik: a fermionos $\kappa_J = -0{,}1953$ hilltopba omlik, az $n_{\mathrm{eff}}^{\mathrm{STr}} = +2$ multiplett $10^9 A_s = 1{,}349$-re — tetszőleges kinációval is $\le 1{,}645$-re — nyomja el az amplitúdót, a mérték $U(1)_{B-L}$ pedig $10^9 A_s = 5{,}675$-re emeli), míg a kétmezős $(\phi,\psi_{\mathrm{kin}})$ kinációs kiterjesztésben a $10^9 A_s \equiv 2{,}100$ COBE-normálás 1D pályára ($k_{\mathrm{UV,eff}} = 1$) zárja a rendszert, amelyen a \texttt{Planck} $\eta_B = (6{,}12 \pm 0{,}04)\times 10^{-10}$ korlát $n_s \le 0{,}9729$ ($2\sigma$) plafont és $\log_{10} f_{\phi,\mathrm{end}} = -8{,}80$-nál ($\kappa_{\mathrm{eff}} = 0{,}01121$) minimax összhangot ad ($n_s = 0{,}9722$ [$-0{,}61\sigma$ \texttt{ACT DR6}], 5-ODE $\eta_B = +6{,}095\times 10^{-10}$ [$-0{,}63\sigma$], $\Delta N_{\mathrm{eff}}^{\mathrm{GW}} = 1{,}39\times 10^{-8} \ll 0{,}17$).
+% =============================================================================
+\section{Feltételes Starobinsky--\texorpdfstring{$K_4$}{K4} Szkalaron Tömeg és NLO CMB Spektrum}
+\label{sec:inflation}
+% =============================================================================
+
+A $K_4$ komplexuson a 15-csatornás belső görbületi-hiba tenzor $T_{\mathrm{def}}^{(15)}$ azonosan nyomtalan ($\operatorname{Tr}T_{\mathrm{def}}^{(15)} = 0$), és $4\times 4$-es Schur-redukált blokkmátrixa az alábbi alakot ölti \cite{Olcsak2026Zenodo}
+\begin{equation}
+T_{\mathrm{def}} = u \begin{pmatrix} 0 & \sqrt{15} & 0 & 0 \\ \sqrt{15} & 2 & 0 & 0 \\ 0 & 0 & -1 & 0 \\ 0 & 0 & 0 & -1 \end{pmatrix}, \qquad \operatorname{spec}(T_{\mathrm{def}}) = \bigl\{+5u,\;-3u,\;-u,\;-u\bigr\},
+\label{eq:tdef-matrix}
+\end{equation}
+amely rendelkezik egy egyedülálló pozitív longitudinális sajátcsatornával $\lambda_+ = +5u = \alpha_{\mathrm{trace}}$ és egy degenerált kétdimenziós transzverz blokkal $T_{\mathrm{def}}|_{(3,4)} = -u\,\mathbf{I}_2$. Mivel $\operatorname{Tr}T_{\mathrm{def}}^{(15)} = 0$, a tiszta skalár nyommód nulla csupasz kinetikus súlyt hordoz ($Z_\Phi^{\mathrm{bare}} = 0$). Fontos megjegyezni, hogy ha egy lineáris, 1-es tömegdimenziójú segédtér $\sigma$ közvetlenül $M_B(\sigma) = M_R + \alpha_{\mathrm{trace}}\sigma$ révén csatolódna, akkor inflációs nyeregpontja $\sigma_* = \frac{M_*}{\sqrt{2}M_{\mathrm{inf}}^2}R_{J,*} \simeq 87{,}3\,M_{\mathrm{Pl}}$ szuper-Planck-i $\sigma^4\ln\sigma$ tagokat hajtana, amelyek tönkretennék a platót. Ehelyett, ha $\sigma$-t a unitér-mértékű seesaw-küszöb komplex szingulett kompozit bilineáris invariánsaként fejezzük ki $\Phi = M_R + \frac{1}{\sqrt{2}}\varphi$ ($\langle|\Phi|\rangle = M_R$), a téregyüttesek kimozdulásai szigorúan sub-plaquette és sub-Planck-i szinten maradnak az infláció egész időtartama alatt.
+
+\begin{theorem}[Kompozit plakett portál, \texorpdfstring{$\sqrt{3}$}{sqrt(3)}-eltűnés, és \texorpdfstring{$N = 4$}{N = 4} Coleman--Weinberg szuperspúr]
+\label{thm:scalaron-derivation}
+Definiáljuk a kompozit segéd-spúr invariánst $\sigma(\Phi) := (\Phi^\dagger\Phi - M_R^2)/(\sqrt{2}\,M_R) = \varphi + \varphi^2/(2\sqrt{2}\,M_R)$, a $\Phi = M_R + \frac{1}{\sqrt{2}}\varphi$ unitér-mértékű seesaw szingulett esetén, a Jordan-képbeli plakett portálban ($M_* = \sqrt{8/N!}\,M_{\mathrm{Pl}}\big|_{N=4} = M_{\mathrm{Pl}}/\sqrt{3}$, $Z_\Phi^{\mathrm{bare}} = 0$):
+\begin{equation}
+\mathcal{L}_{\mathrm{HS}}(\Phi, g) = \frac{M_{\mathrm{Pl}}^2}{2}\,R + \frac{M_*}{\sqrt{2}}\,\sigma(\Phi)\,R - \frac{1}{2}\,m_\sigma^2\,\sigma(\Phi)^2 \equiv \frac{1}{2}\Bigl[M_{\mathrm{Pl}}^2 + \xi_\Phi\bigl(\Phi^\dagger\Phi - M_R^2\bigr)\Bigr]R - \frac{\lambda_\Phi}{4}\bigl(\Phi^\dagger\Phi - M_R^2\bigr)^2,
+\label{eq:hs-portal}
+\end{equation}
+ahol $\xi_\Phi := M_*/M_R = 256\pi^2 = 2\,526.62$ és $\lambda_\Phi := m_\sigma^2 / M_R^2$. Tegyük fel a skálainvariáns ultraibolya határfeltételt, \texttt{BC-UV-CW}: (i) eltűnő csupasz tree-szintű tömeg $m_{\sigma,0}^2(M_*) = 0$; (ii) a kanonikus fluktuáció $\varphi$ a $\lambda_+ = \alpha_{\mathrm{trace}} = (N+1)u$ csatoláson keresztül kapcsolódik egy $M_R$-nél degenerált küszöb-multiplethez, amely $d_A(N) = (N-1)^2 - 1$ valós bozonikus adjungált skalárból és $d_S(N) = N - 1$ Majorana jobbkezes neutrínóból áll ($2d_S(N)$ valós fermionikus módus); és (iii) az Einstein-képbeli Weyl-kovariáns renormálási skála $\mu_J^2(\Phi) = M_R^2\,\Omega^2(\Phi)$ (\emph{I. előírás} \cite{ShaposhnikovZenhausern2009}), amely befagyasztja a Coleman--Weinberg-logaritmust a nagy-tér platón. Ekkor (\texttt{SymPy}-verifikált):
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em,itemsep=3pt]
+\item \textbf{Egyedi $N = 4$ nem-tachionikus szuperspúr:} A nettó 1-hurok Coleman--Weinberg szuperspúr-multiplicitás \cite{ColemanWeinberg1973,GildenerWeinberg1976}
+\begin{equation}
+n_{\mathrm{eff}}^{\mathrm{STr}}(N) := d_A(N) - 2\,d_S(N) = (N-1)^2 - 2N + 1 = \begin{cases} -1 < 0 & (N = 3,\;\text{tachionikus}), \\ \mathbf{+2 > 0} & (\mathbf{N = 4,\;\text{stabil}}). \end{cases}
+\label{eq:supertrace}
+\end{equation}
+$N = 4$ esetén ($8 - 6 = +2$), a $\varphi = 0$ körüli tadpole-mentes 1-hurok potenciál,
+\begin{equation}
+V_{\mathrm{CW}}(\varphi) = \frac{n_{\mathrm{eff}}^{\mathrm{STr}}}{64\pi^2}\left[\bigl(M_R + \alpha_{\mathrm{trace}}\varphi\bigr)^4\left(\ln\frac{(M_R + \alpha_{\mathrm{trace}}\varphi)^2}{M_R^2} - \frac{1}{2}\right) + \frac{1}{2}M_R^4\right],
+\end{equation}
+teljesíti a $V_{\mathrm{CW}}(0) = V_{\mathrm{CW}}'(0) = 0$ feltételt, és rögzíti az effektív illesztési görbületet és kvartikus tagot:
+\begin{equation}
+m_\sigma^2 := V_{\mathrm{CW}}''(0) = \frac{\alpha_{\mathrm{trace}}^2}{4\pi^2}\,M_R^2 = \frac{25}{768\pi^2}\,M_R^2 \implies \lambda_\Phi = \left(\frac{\alpha_{\mathrm{trace}}}{2\pi}\right)^2 = 3{,}298\times 10^{-3}.
+\label{eq:msigma-cw}
+\end{equation}
+\item \textbf{Pontos Starobinsky $1/6$ faktor, egységnyi vákuum Weyl-normálás, Planck-skála alatti kitérés, és $\sqrt{3}$-eltűnés:} A segéd-határesetben ($Z_\Phi^{\mathrm{bare}} = 0$), a Weyl-görbületi keveredés pontos egységnyi kanonikus kinetikus normálást indukál, $Z_{\mathrm{Weyl}}(\varphi = 0) = \frac{3}{2}M_{\mathrm{Pl}}^2(\mathrm{d}\Omega^2/\mathrm{d}\varphi|_0)^2 = 3M_*^2/M_{\mathrm{Pl}}^2 \equiv \mathbf{1}$ ($\mathrm{d}\phi/\mathrm{d}\varphi|_0 \equiv 1$), és a $\sigma = \frac{M_*}{\sqrt{2}m_\sigma^2}R$ kiküszöbölése a \eqref{eq:hs-portal} egyenletből, a $M_*^2/M_{\mathrm{Pl}}^2 = 1/3$ összefüggésen keresztül, a következőt adja:
+\begin{equation}
+\mathcal{L}_{\mathrm{eff}}(g) = \frac{M_{\mathrm{Pl}}^2}{2}\,R + \frac{M_*^2}{4\,m_\sigma^2}\,R^2 \equiv \frac{M_{\mathrm{Pl}}^2}{2}\!\left(R + \frac{R^2}{6\,m_\sigma^2}\right) \implies M_{\mathrm{inf}} \equiv m_\sigma = \frac{\alpha_{\mathrm{trace}}}{2\pi}\,M_R.
+\label{eq:starobinsky-emergence}
+\end{equation}
+A CMB-pivotnál ($\Omega_*^2 = 72{,}26$), mind a Jordan-görbület $\sqrt{R_{J,*}} = 0{,}840\,M_R$, mind a radiális kitérés $\Phi_* = \mathbf{0{,}291\,M_*} = \mathbf{0{,}168\,M_{\mathrm{Pl}}}$ szigorúan plakett alatti marad, miközben $\sqrt{N-1} = \sqrt{3}$ azonosan eltűnik:
+\begin{equation}
+\boxed{\frac{M_{\mathrm{inf}}}{M_{\mathrm{Pl}}} = \frac{N + 1}{32\,\pi^3\,N!\,N^2}\Bigg|_{N=4} = \frac{5}{12\,288\,\pi^3} = 1{,}3123183\times 10^{-5}, \qquad M_{\mathrm{inf}} = 3{,}19592\times 10^{13}\;\mathrm{GeV}.}
+\label{eq:minf-exact}
+\end{equation}
+\item \textbf{Perturbatív unitaritás és plakett magasabb-görbületű stabilitás:} A tiszta $R + R^2/(6M_{\mathrm{inf}}^2)$ gravitáció unitér egészen $M_* \sim M_{\mathrm{Pl}}$-ig \cite{GorbunovTokareva2013}, bármely magasabb rendű plakett görbületi tag $\frac{c_3}{M_*^2}R^3$ elnyomott a pivotnál $|\Delta\mathcal{L}_{R^3}/\mathcal{L}_{R^2}|_* = \frac{12|c_3|M_{\mathrm{inf}}^2 R_{J,*}}{M_{\mathrm{Pl}}^2 M_*^2} = \mathbf{2{,}283\times 10^{-16}\,|c_3|} \ll 1$ mértékben, és még a dinamikus ($Z_\Phi = 1$) realizációban is \cite{BezrukovShaposhnikov2008}, a konzervatív vákuum levágás $\Lambda_{\mathrm{unit}}^{\mathrm{vac}} = M_{\mathrm{Pl}}/\xi_\Phi = \sqrt{3}M_R = 9{,}64\times 10^{14}\;\mathrm{GeV} = 61{,}2\,H_*$ biztonságosan a Hubble-skála fölött helyezkedik el.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Pontos szkalaron bomlási szélességek, Liddle--Leach pivot, és 2025--2026-os CMB-adatok}
+
+A $g_{\mu\nu}^E = \Omega^2 g_{\mu\nu}$ ($\Omega^2 = e^{\sqrt{2/3}\,\phi/M_{\mathrm{Pl}}}$) Weyl-átskálázás a $V(\phi) = \frac{3}{4}M_{\mathrm{Pl}}^2 M_{\mathrm{inf}}^2(1 - e^{-\sqrt{2/3}\,\phi/M_{\mathrm{Pl}}})^2$ kifejezést adja. Minimálisan csatolt SM Higgs esetén ($-\xi_H R|H|^2$, $\xi_H = 0$-nál), a szkalaron tree-szintű Higgs-párkeltésen keresztül bomlik, 1-hurok trace-anomália mértékbozon-bomlásokkal az $\mathrm{U}(1)_Y \times \mathrm{SU}(2)_L \times \mathrm{SU}(3)_c$ csoportokon keresztül \cite{Watanabe2011} (ahol $(N_{V,i}, |b_i|) = (1, \frac{41}{6}),\;(3, \frac{19}{6}),\;(8, 7)$ és az 1-hurok SM csatolások $\alpha_i^{-1}(M_{\mathrm{inf}}) = (69{,}46, 42{,}98, 38{,}09)$), valamint kinematikailag nyitott Majorana-párokkal $\phi \to N_1 N_1$ ($2M_1 < M_{\mathrm{inf}} \ll 2M_2$) \cite{GorbunovPanin2011}:
+\begin{align}
+\Gamma(\phi \to HH) &= \frac{M_{\mathrm{inf}}^3}{48\pi M_{\mathrm{Pl}}^2} = 36{,}499\;\mathrm{GeV}, \qquad
+\Gamma_{\mathrm{1\text{-}loop}}(\phi \to VV) = \sum_{i=Y,2,3}\frac{N_{V,i} b_i^2 \alpha_i^2 M_{\mathrm{inf}}^3}{1536\pi^3 M_{\mathrm{Pl}}^2} = 0{,}034\;\mathrm{GeV}, \nonumber\\
+\Gamma(\phi \to N_1 N_1) &= \frac{M_{\mathrm{inf}} M_1^2}{96\pi M_{\mathrm{Pl}}^2}\left(1 - \frac{4M_1^2}{M_{\mathrm{inf}}^2}\right)^{3/2} = 0{,}473\;\mathrm{GeV}, \qquad
+\Gamma_\phi^{\mathrm{tot}} = 37{,}006\;\mathrm{GeV},
+\label{eq:scalaron-widths}
+\end{align}
+amely $\mathrm{BR}(\phi \to N_1 N_1) = \mathbf{1{,}2778\%}$ értéket és azonnali $H = \Gamma_\phi^{\mathrm{tot}}$ újrafűtési skálát ad, $T_{\mathrm{rh}} = 5{,}132\times 10^9\;\mathrm{GeV}$ (a 4-ODE integrálásban a $\rho_\phi = \rho_r$ egyenlőség a $T_{\mathrm{eq}} = 3{,}287\times 10^9\;\mathrm{GeV}$ hőmérsékletnél következik be, ami $\Delta N_* = -0{,}0209$ e-folddal tolja el $N_*$-ot).
 
 \begin{table}[htbp]
 \centering
-\caption{Paramétermentes ($k_{\mathrm{added}} = 0$) NLO inflációs előrejelzések $k_* = 0{,}05\;\mathrm{Mpc}^{-1}$-nél ($\xi_H = 0$, I.\ preskripció) \cite{Planck2018Inflation,BICEPKeck2021,ACTDR6_2025}.}
-\label{tab:hu-cmb}
+\caption{Zéró-paraméteres ($k_{\mathrm{added}} = 0$) NLO inflációs predikciók $k_* = 0{,}05\;\mathrm{Mpc}^{-1}$ mellett ($\xi_H = 0$, I.\ előírás) vs.\ \texttt{Planck 2018}, \texttt{BICEP/Keck 2021} és \texttt{Planck PR4} \cite{Planck2018Inflation,BICEPKeck2021,ACTDR6_2025}.}
+\label{tab:cmb-results}
 \vspace{0.35em}
 \footnotesize
-\setlength{\tabcolsep}{4.2pt}
+\setlength{\tabcolsep}{3.0pt}
 \begin{tabular}{llll}
 \toprule
-Mennyiség & Előrejelzés ($k_{\mathrm{added}} = 0$) & Megfigyelés & Státusz \\
+Megfigyelhető mennyiség & Predikció ($k_{\mathrm{added}} = 0$) & Megfigyelési megszorítás & Státusz \\
 \midrule
-Skalaron tömeg $M_{\mathrm{inf}}$ & $3{,}1959 \times 10^{13}\;\mathrm{GeV}$ ($\frac{5}{12\,288\pi^3}M_{\mathrm{Pl}}$) & --- & Levezetett (\ref{thm:scalaron}.\ Tétel) \\
-Reheating skála $T_{\mathrm{rh}}$ & $5{,}132 \times 10^9\;\mathrm{GeV}$ & $> 4\;\mathrm{MeV}$ (BBN) & Önkonzisztens ($\xi_H = 0$) \\
-Pivot e-folding $N_*$ & $51{,}412$ & $50\text{--}60$ & Liddle--Leach illesztés \\
-Portál-kitérés $\Phi_*/M_*$ & $0{,}2909$ ($0{,}1679\,M_{\mathrm{Pl}}$) & $< 1$ (szub-plakett) & $\sqrt{R_{J,*}}/M_R = 0{,}840$ \\
+Skalaron tömeg $M_{\mathrm{inf}}$ & $3{,}1959 \times 10^{13}\;\mathrm{GeV}$ ($\frac{5}{12\,288\pi^3}M_{\mathrm{Pl}}$) & --- & Levezetve (Tétel~\ref{thm:scalaron-derivation}) \\
+Újrafűtési skála $T_{\mathrm{rh}}$ & $5{,}132 \times 10^9\;\mathrm{GeV}$ & $> 4\;\mathrm{MeV}$ (BBN) & Önkonzisztens ($\xi_H = 0$) \\
+Pivot e-foldok $N_*$ & $51{,}412$ & $50\text{--}60$ & Liddle--Leach egyezés \\
+Portál kitérés $\Phi_*/M_*$ & $0{,}2909$ ($0{,}1679\,M_{\mathrm{Pl}}$) & $< 1$ (sub-plaquette) & $\sqrt{R_{J,*}}/M_R = 0{,}840$ \\
 Skalár amplitúdó $A_s$ (NLO) & $\mathbf{2{,}1011 \times 10^{-9}}$ & $(2{,}100 \pm 0{,}030)\times 10^{-9}$ & $\mathbf{+0{,}04\sigma}$ (\texttt{Planck 18}) \\
-Spektrális index $n_s$ (NLO) & $\mathbf{0{,}9620}$ & $0{,}9649 \pm 0{,}0042$ & $\mathbf{-0{,}69\sigma}$ ($-1{,}5\sigma$ \texttt{PR4}) \\
+Spektrálindex $n_s$ (NLO) & $\mathbf{0{,}9625}$ & $0{,}9649 \pm 0{,}0042$ (\texttt{Planck 18}) & $\mathbf{-0{,}57\sigma}$ ($-1{,}4\sigma$ \texttt{PR4}) \\
 Futás $\mathrm{d}n_s/\mathrm{d}\ln k$ & $-0{,}00073$ & $-0{,}0045 \pm 0{,}0067$ & $+0{,}56\sigma$ \\
-Tenzorarány $r$ (NLO) & $\mathbf{0{,}00426}$ & $< 0{,}036$ ($95\%$ CL) & \texttt{LiteBIRD}/\texttt{CMB-S4} cél \\
+Tenzor arány $r$ (NLO) & $\mathbf{0{,}00404}$ & $< 0{,}036$ ($95\%$ CL) & \texttt{LiteBIRD}/\texttt{CMB-S4} célérték \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -133,97 +206,183 @@ Tenzorarány $r$ (NLO) & $\mathbf{0{,}00426}$ & $< 0{,}036$ ($95\%$ CL) & \textt
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.98\textwidth]{../figures/fig1_starobinsky_k4_inflation_and_cmb_contours_hu.pdf}
-\caption{\textbf{Skálainvariáns Szimpliciális $R^2$-Infláció ($k_{\mathrm{added}} = 0$).} \emph{A panel:} Einstein-keretbeli potenciál az önkonzisztens CMB pivottal ($\phi_*/M_{\mathrm{Pl}} = 5{,}24$, $N_* = 51{,}41$). \emph{B panel:} A $(0{,}9620;\,0{,}00426)$ előrejelzés a \texttt{Planck 2018} + \texttt{BICEP/Keck} kontúrokon és a \texttt{LiteBIRD}/\texttt{CMB-S4} sávban.}
-\label{fig:hu-inf}
+\caption{\textbf{Skálainvariáns Szimpliciális $R^2$ Infláció ($k_{\mathrm{added}} = 0$).} \emph{A panel:} Kanonikus Einstein-keretbeli potenciál, amely mutatja a CMB pivotot $\phi_*/M_{\mathrm{Pl}} = 5{,}24$ ($N_* = 51{,}41$, $\sqrt{R_{J,*}}/M_R = 0{,}84 < 1$), az infláció végét $\phi_{\mathrm{end}}/M_{\mathrm{Pl}} = 0{,}61$, és az újrafűtési völgyet. \emph{B panel:} A primordiális $(n_s, r)$ predikció $(0{,}9625, 0{,}00404)$ összehasonlítva a \texttt{Planck 2018} + \texttt{BICEP/Keck} kontúrokkal és a tervezett \texttt{LiteBIRD}/\texttt{CMB-S4} $\pm 1\sigma(r)$ felfedezési sávval.}
+\label{fig:inflation}
 \end{figure}
 
+A pontos Klein--Gordon ODE megoldása iteratív Liddle--Leach illesztéssel \cite{LiddleLeach2003} és Stewart--Lyth NLO formulákkal \cite{StewartLyth1993} adja a \ref{tab:cmb-results}.~táblázatban és a \ref{fig:inflation}.~ábrán szereplő referenciaértékeket. Megjegyzünk egy fontos, korszerű megfigyelési megkülönböztető tényezőt: míg $n_s = 0{,}9625$ szorosan egyezik a \texttt{Planck 2018} ($-0{,}57\sigma$) és a \texttt{Planck PR4} ($n_s \simeq 0{,}968 \pm 0{,}004$, $-1{,}4\sigma$) eredményekkel, a 2025-ös \texttt{ACT DR6 + Planck + DESI} közös illesztés magasabb dőlést jelent: $n_s = 0{,}974 \pm 0{,}003$ \cite{ACTDR6_2025} ($-3{,}83\sigma$ a minimális I.\ előíráshoz képest). A \eqref{eq:hs-portal}. egyenletbeli kompozit $\Phi$ portálban felvethető a kérdés, hogy az Einstein-keretbeli skálarögzítés (I.\ előírás) Jordan-keretbeli skálarögzítéssel (\emph{II.\ előírás}, $\mu_J = M_R$) történő felcserélése, vagy az inflációt követő kináció, képes-e $n_s$-t a $0{,}974$ sávba emelni nulla hozzáadott paraméter mellett. Amint azt a kísérő négyterminálos kozmológiai audit (28.\ cikk, \texttt{tau-core-multiterminal-act-hubble-isw-paper28}, \texttt{v4.3.0}) bizonyítja, a pontos $\mathrm{Spin}(10)$ $B-L$ Yukawa-normálás ($y_N^2 = 2\alpha_{\mathrm{OCSR}}^2$) és a $\gamma_\Phi$ láb-kioltás egy háromágú II.\ előírás No-Go tételt állapít meg ($k_{\mathrm{added}} = 0$): a csak-fermion seesaw hurkok ($\kappa_J = -0{,}1953$) a pivot alatt dombtető-összeomlást idéznek elő, az $n_{\mathrm{eff}}^{\mathrm{STr}} = +2$ küszöb-multiplett ($\kappa_J = +0{,}0651$) elnyomja $10^9 A_s = 1{,}349$-et ($-25\sigma$, amely $\le 1{,}645$ marad még tetszőleges, egészen $\Delta N_{\mathrm{eff}}^{\mathrm{GW}} = 0{,}17$-ig terjedő kináció esetén is), a mértékelt $U(1)_{B-L}$ vektor-stabilizáció ($(q_\Phi^{\mathrm{GUT}})^2 = 3/2$, $\kappa_J = +1{,}0838$) pedig $10^9 A_s = 5{,}675$-öt eredményez ($+119\sigma$), miközben a kvadratikus Starobinsky-oszcillációk $w_{\mathrm{rh}} \equiv 0$-t rögzítenek; a kétmezős $(\phi,\psi_{\mathrm{kin}})$ kinációs kiterjesztésben a $10^9 A_s \equiv 2{,}100$ rögzítése egy 1D görbét definiál ($k_{\mathrm{UV,eff}} = 1$), amely mentén a \texttt{Planck} $\eta_B = (6{,}12 \pm 0{,}04)\times 10^{-10}$ értéke egy $2\sigma$-s felső korlátot kényszerít ki, $n_s \le 0{,}9733$, minimax konkordanciával $\log_{10} f_{\phi,\mathrm{end}} = -8{,}62$ mellett ($\kappa_{\mathrm{eff}} = 0{,}01098 \implies n_s = 0{,}9724$ [$-0{,}54\sigma$ \texttt{ACT DR6}], 5-ODE $\eta_B = +6{,}099\times 10^{-10}$ [$-0{,}54\sigma$], $\Delta N_{\mathrm{eff}}^{\mathrm{GW}} = 7{,}97\times 10^{-9} \ll 0{,}17$). A \texttt{Simons Observatory} és a \texttt{LiteBIRD} döntő módon fogja tesztelni a minimális I.\ előírást ($n_s = 0{,}9625$) ezzel a leptogenezis által korlátozott kinációs felső korláttal ($n_s \le 0{,}9733$) szemben. Végül, $N_* = 51{,}41$ e-fold hígítja fel bármely infláció előtti visszapattanási aszimmetriát $e^{-3N_*} = \mathbf{1{,}036\times 10^{-67}}$ mértékben, ami infláció utáni barioszintézist tesz szükségessé.
+
 % =============================================================================
-\section{\texorpdfstring{$CP/CPT$}{CP/CPT}-Szerkezet, Spektátor-Lezárás és Higgs-\texorpdfstring{$\xi_H$}{xi\_H} Korlát}
-\label{sec:cp}
+\section{Multiszektoros \texorpdfstring{$CP/CPT$}{CP/CPT} Struktúra és \texorpdfstring{$\mathrm{SO}(2,\mathbb{C})$}{SO(2,C)} Seesaw Geometria}
+\label{sec:cp-architecture}
 % =============================================================================
 
-Az erős szektorban $\Pi_a^2 = \Pi_a$ és az $S_4$ szimmetria miatt $\bar{\theta}_{\mathrm{QCD}}^{\mathrm{tree}} = 0$ ($|d_n| \sim 10^{-31}\,e\cdot\mathrm{cm}$ axion nélkül \cite{EllisGaillard1979,Abel2020nEDM}), míg $c_\theta(\nabla_\alpha A^\alpha)A_\mu J_{B-L}^\mu$ ma $|\mu_0| \sim 10^{-42}\;\mathrm{GeV} \ll 10^{-27}\;\mathrm{GeV}$ \cite{CohenKaplan1987}.
-
-\begin{theorem}[Cartan-Felbontás \texorpdfstring{$\mathrm{SO}(2,\mathbb{C})$}{SO(2,C)}-ben és a Pozitív Anyag-Előjel]
-\label{thm:ci}
-Rang-2 seesaw-ban ($m_1 = 0$) $\mathbf{R}(\theta_\tau + \mathrm{i}\eta_{\mathrm{CP}}) = \mathbf{O}(\theta_\tau)\mathbf{H}(\eta_{\mathrm{CP}}) \in \mathrm{SO}(2,\mathbb{C})$ \cite{CasasIbarra2001,IbarraRoss2004} invariánsan hagyja $(0, m_2, m_3)$-at. A $\delta_{\mathrm{CP}}^{\mathrm{PMNS}} = -\pi/2$ ($\sin\theta_\tau = \frac{3}{8\sqrt{2}} > 0$, $J_{\mathrm{PMNS}} = -0{,}0338$) és $\eta_{\mathrm{CP}} = \|T_{\mathrm{def}}|_{(3,4)}\|_{\mathrm{op}} = +u = \frac{\sqrt{3}}{24}$ párosítás $\tilde{m}_1 = 12{,}060\;\mathrm{meV}$-et és $\operatorname{Im}(W_{12}^2) = -9{,}103\times 10^{-23}\;\mathrm{GeV}^2 < 0$-t ad; mivel $g_{\mathrm{loop}}(1\,060{,}38) = -0{,}046088 < 0$ \cite{CoviRouletVissani1996}, az előjeles $B-L$ aszimmetria abszolútérték képzése nélkül is \textbf{szigorúan pozitív}:
+\begin{enumerate}[label=(\arabic*),leftmargin=1.8em,itemsep=3pt]
+\item \textbf{Fa-szintű erős-$CP$ eltűnés ($\bar{\theta}_{\mathrm{QCD}}^{\mathrm{tree}} = 0$) axionok nélkül:} $\mathrm{SU}(3)_c$-ben a $\Pi_a^2 = \Pi_a$ projektor-idempotencia és az $S_4$ permutációs szimmetria kikényszeríti, hogy $\arg\det(M_u M_d)_{\mathrm{tree}} = 0$ és $\theta_G = 0$. A háromhurkos Ellis--Gaillard CKM-szivárgás \cite{EllisGaillard1979} ($\delta\bar{\theta}_{\mathrm{QCD}} \sim 10^{-16}$) $|d_n| \sim 10^{-31}\,e\cdot\mathrm{cm} \ll 1{,}8\times 10^{-26}\,e\cdot\mathrm{cm}$ értéket ad \cite{Abel2020nEDM}.
+\item \textbf{Diszkrét $C, P, T, CP, CPT$ kovariáns vs.\ spontán direktor-paritások:} Amint azt a \ref{tab:cpt-table}. táblázat osztályozza, mind a $c_4 A_\mu J_{B-L}^\mu$, mind a $c_\theta(\nabla_\alpha A^\alpha)A_\mu J_{B-L}^\mu$ skalár csatolás megőrzi a fundamentális L\"uders--Pauli $CPT_{\mathrm{cov}} = +1$ relációt, amikor $A_\mu$ kovariánsan transzformálódik, ugyanakkor spontán módon anyagszektorbeli $CPT_{\mathrm{mat}} = -1$ kémiai potenciálokat indukálnak a rögzített $\langle A_\mu\rangle = (-1,\mathbf{0})$ háttérben \cite{CohenKaplan1987}: az állandó $c_4$ sérti a laboratóriumi $CPT$ korlátokat ($< 10^{-27}\;\mathrm{GeV}$) Minkowski-térben, míg az expanzióval súlyozott $-3c_\theta H n_{B-L}$ operátor $H = 0$-nál eltűnik, és ma $|\mu_0| = 3|c_\theta|H_0 \sim 10^{-42}\;\mathrm{GeV}$ értéket ad.
+\item \textbf{Flavor mátrixok a $V_3 \simeq \mathbb{R}^3$ téren:} Legyen $S = \sum_{i\neq j}\mathbf{e}_{ij}$ és $A = \mathrm{i}(\mathbf{e}_{12} + \mathbf{e}_{23} + \mathbf{e}_{31} - \mathbf{e}_{21} - \mathbf{e}_{32} - \mathbf{e}_{13})$, ahol $(\mathbf{e}_{ij})_{ab} = \delta_{ia}\delta_{jb}$ ($i,j \in \{1,2,3\}$). Az $S^* = S$ ($d_S = 3$) és $A^* = -A$ ($d_A = 8$) kombinálásával adódik:
 \begin{equation}
-\varepsilon_1^{(B-L)} \equiv -\varepsilon_1^{(L)} = +\frac{1}{8\pi}\,\frac{M_2}{v_H^2}\,\frac{\operatorname{Im}(W_{12}^2)}{W_{11}}\,g_{\mathrm{loop}}(x) = \mathbf{+8{,}4705\times 10^{-5} > 0}\quad(\text{nettó anyag, }\eta_B > 0).
+G_\nu = -3S + 8A, \quad \sin\theta_\tau = \frac{3}{8\sqrt{2}}, \quad \delta_{\mathrm{CP}}^{\mathrm{PMNS}} \simeq -90^\circ, \quad J_{\mathrm{PMNS}} = -0{,}0338\;\bigl([-0{,}0340, -0{,}0334]\bigr).
+\label{eq:gnu}
 \end{equation}
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Diszkrét $C, P, T, CP = C\cdot P$, és $CPT = C\cdot P\cdot T$ paritások, megkülönböztetve a fundamentális kovariáns transzformációkat (a dinamikus $A_\mu$ az SM-mezőkkel együtt transzformálódik) a spontán anyagszektorbeli paritásoktól rögzített $\langle A_\mu\rangle = (-1,\mathbf{0})$, $\langle\theta\rangle = 3H$ háttér-vákuumvárható érték mellett.}
+\label{tab:cpt-table}
+\vspace{0.35em}
+\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{llcccccl}
+\toprule
+Operátor / Kép & FLRW-határeset & $C$ & $P$ & $T$ & $CP$ & $CPT$ & Fizikai státusz \\
+\midrule
+$A_0$ (kovariáns mező) & $-1$ & $+1$ & $+1$ & $-1$ & $+1$ & $-1$ & Poláris 4-vektor időbeli komponense \\
+$\theta = \nabla_\mu A^\mu$ (kov.\ skalár) & $3H$ & $+1$ & $+1$ & $+1$ & $+1$ & $+1$ & Skalár ($3H \to -3H$ rögzített $\langle A_0\rangle$ mellett) \\
+$J_{B-L}^0$ (SM anyagsűrűség) & $n_{B-L}$ & $-1$ & $+1$ & $+1$ & $-1$ & $-1$ & Fermion-töltéssűrűség ($CPT_{\mathrm{mat}} = -1$) \\
+$c_4 A_\mu J_{B-L}^\mu$ (kov.\ hatás) & $-c_4 n_{B-L}$ & $-1$ & $+1$ & $-1$ & $-1$ & $+1$ & Fundamentális L\"uders--Pauli $CPT_{\mathrm{cov}} = +1$ \\
+$-c_4 n_{B-L}$ (rögzített $\langle A_0\rangle$) & $-c_4 n_{B-L}$ & $-1$ & $+1$ & $+1$ & $-1$ & $-1$ & \textbf{Kizárva} a laboratóriumi $CPT$ korlát által ($|c_4| < 10^{-27}\;\mathrm{GeV}$) \\
+$c_\theta \theta A_\mu J_{B-L}^\mu$ (kov.\ hatás) & $-3c_\theta H n_{B-L}$ & $-1$ & $+1$ & $-1$ & $-1$ & $+1$ & Fundamentális L\"uders--Pauli $CPT_{\mathrm{cov}} = +1$ \\
+$-3c_\theta H n_{B-L}$ (rögzített $\langle A_0\rangle$) & $-3c_\theta H n_{B-L}$ & $-1$ & $+1$ & $+1$ & $-1$ & $-1$ & Biztonságos ($|\mu_0| = 3|c_\theta|H_0 \sim 10^{-42}\;\mathrm{GeV}$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Cartan-féle poláris felbontás \texorpdfstring{$\mathrm{SO}(2,\mathbb{C})$}{SO(2,C)}-ben és feltételes aszimmetria-előjel]
+\label{thm:casas-ibarra}
+A rangú-2 I-es típusú seesaw mechanizmusban ($m_1 = 0$, $D_m = \operatorname{diag}(m_2, m_3)$, $D_M = \operatorname{diag}(M_1, M_2)$) a Dirac-Yukawa mátrixot $Y_\nu = \frac{i}{v_H} U_{\mathrm{PMNS}} P_{3\times 2}\sqrt{D_m}\,\mathbf{R}^T(z_\tau)\sqrt{D_M}$ ($v_H = v_{\mathrm{EW}}/\sqrt{2} = 174{,}104\;\mathrm{GeV}$) a $\mathbf{R}(z_\tau) = \exp(z_\tau\varepsilon_2) \in \mathrm{SO}(2,\mathbb{C})$ \cite{CasasIbarra2001,IbarraRoss2004} kormányozza, ahol $\varepsilon_2 = \bigl(\begin{smallmatrix}0 & 1\\ -1 & 0\end{smallmatrix}\bigr)$. Ekkor (\texttt{SymPy}-vel ellenőrizve):
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em,itemsep=2pt]
+\item $z_\tau = \theta_\tau + i\eta_{\mathrm{CP}}$ esetén $\mathbf{R}(z_\tau) = \mathbf{O}(\theta_\tau)\mathbf{H}(\eta_{\mathrm{CP}})$ egyértelműen felbomlik egy kompakt $\mathbf{O}(\theta_\tau) \in \mathrm{SO}(2)$ forgatásra és egy Hermitikus királis boost $\mathbf{H}(\eta_{\mathrm{CP}}) = \exp(i\eta_{\mathrm{CP}}\varepsilon_2)$ tényezőre, teljesítve a $\mathbf{R}^T\mathbf{R} = \mathbf{I}_2$, $\det\mathbf{R} = 1$ összefüggéseket, valamint a $\sqrt{D_m}\mathbf{R}^T\mathbf{R}\sqrt{D_m} \equiv D_m$ azonosságot minden $(\theta_\tau, \eta_{\mathrm{CP}}) \in \mathbb{R}^2$ esetén.
+\item A pozitív királis orientációs ágat ($\delta_{\mathrm{CP}}^{\mathrm{PMNS}} = -\pi/2$, $\theta_\tau = \arcsin\frac{3}{8\sqrt{2}} > 0$) párosítva a Wick-folytatott érintőirányú operátornormával $\eta_{\mathrm{CP}} = \|T_{\mathrm{def}}|_{(3,4)}\|_{\mathrm{op}} = +u = \frac{\sqrt{3}}{24}$ ($K_T = 1 + u$), rögzíti a $W := \mathbf{R}^* D_m \mathbf{R}^T$ mennyiséget:
+\begin{align}
+\tilde{m}_1 &= W_{11} = 12{,}060\;\mathrm{meV}, \nonumber\\
+\operatorname{Im}\bigl(W_{12}^2\bigr) &= -\frac{1}{2}(m_3^2 - m_2^2)\sin(2\theta_\tau)\sinh(2u) = -9{,}103\times 10^{-23}\;\mathrm{GeV}^2 < 0.
+\end{align}
+\item Az egyhurkos Covi--Roulet--Vissani formulában \cite{CoviRouletVissani1996}, ahol $x := M_2^2/M_1^2 = \eta_{\mathrm{seesaw}}^{-2} = 1\,060{,}38$, a hurokfüggvény $g_{\mathrm{loop}}(x) = \sqrt{x}\bigl[\frac{1}{1-x} + 1 - (1+x)\ln\frac{1+x}{x}\bigr] = -0{,}046088$ negatív, így a lepton-aszimmetria $\varepsilon_1^{(L)} < 0$ antilepton-többletet eredményez ($L = -1 \implies B - L = +1$). Így az előjeles $B - L$ aszimmetria egy $N_1$ bomlásonként \textbf{szigorúan pozitív} abszolútérték-képzés nélkül:
+\begin{equation}
+\varepsilon_1^{(B-L)} \equiv -\varepsilon_1^{(L)} = +\frac{1}{8\pi}\,\frac{M_2}{v_H^2}\,\frac{\operatorname{Im}(W_{12}^2)}{W_{11}}\,g_{\mathrm{loop}}(x) = \mathbf{+8{,}4705\times 10^{-5} > 0},
+\label{eq:eps1}
+\end{equation}
+Az itt megadott előjel az elfogadott orientációtól és az egyhurkos, flavortalan bomlási konvenciótól függ.
+\end{enumerate}
 \end{theorem}
 
-Az energiamegmaradó ($3M_{\mathrm{Pl}}^2 H^2 = \rho_\phi + \rho_{N_1} + \rho_r$, nem-termikus Lorentz-faktor $\Gamma_{D,1}^{\mathrm{NT}} = \Gamma_{D,1}\frac{2M_1}{M_{\mathrm{inf}}} = 1{,}831\times 10^8\;\mathrm{GeV}$) Radau-integráció (\ref{fig:hu-boltz}.\ Ábra) $T_{\max} = 2{,}110\times 10^{12}\;\mathrm{GeV}$-et ($M_1/T_{\max} = 2{,}70$) és mindössze $\mathbf{0{,}057\%}$ kimosódást ad ($Y_{B-L}^{\mathrm{final}} = +2{,}4473\times 10^{-10} = 0{,}9387\,Y_{B-L}^{\mathrm{inst}}$). A teljes SM Yukawa-, szfaleron- és hipertöltés-egyenletrendszer \texttt{SymPy}-megoldásából kapott $2(\mu_{\ell_\alpha}+\mu_H) = \sum_\beta C_{\alpha\beta}^{(\ell+H)}\Delta_\beta$ spektátor-mátrixokkal és a szimmetrikus nemdiagonális $W_{\alpha\beta}^{\Delta L=2} = |M_{\nu,\alpha\beta}|^2/\sum_i m_{\nu_i}^2$ tenzorral \cite{Abada2006,Nardi2006} — mind a fizikailag aktív $T \in [10^9;\,10^{11}]\;\mathrm{GeV}$ 2-ízes $(\alpha_\perp = e+\mu,\tau)$ tartományban ($C^{(2,\ell+H)} = \bigl(\begin{smallmatrix}-311/316 & -6/79\\ -6/79 & -66/79\end{smallmatrix}\bigr)$), mind a $T \le 10^9\;\mathrm{GeV}$ 3-ízes $(e,\mu,\tau)$ tartományban — az integráció tetszőleges relatív Majorana-fázis mellett $<0{,}02\%$ szórással, öt értékes jegyre egyezően mindössze $+0{,}027\text{--}0{,}028\%$-kal tolja el a hozamot ($\eta_B^{\text{2-íz}} = +6{,}1076\times 10^{-10}$, $\eta_B^{\text{3-íz}} = +6{,}1076\times 10^{-10}$, $-0{,}31\sigma$):
+% =============================================================================
+\paragraph{Egy előjelváltott seesaw ugyanazon könnyű adatokkal.}
+Írjuk fel $\eta=\operatorname{Im}z_\tau$-t, és tartsuk rögzítve $D_m,D_M,U_{\mathrm{PMNS}}$-t
+és $\theta_\tau$-t. Az $\eta$ előjelének $-\eta$-ra történő megváltoztatása
+változatlanul hagyja a könnyű tömegmátrixot és a CP-páros washoutot, $W_{11}$-et:
+\[
+ W_{11}=\tfrac12\big[(m_2+m_3)\cosh(2\eta)
+                     -(m_3-m_2)\cos(2\theta_\tau)\big].
+\]
+Konjugálja $W$-t, és megfordítja $\operatorname{Im}(W_{12}^2)$-t.
+Az aszimmetria eltűnik $\eta=0$ vagy $\sin(2\theta_\tau)=0$ esetén;
+ugyanazok a könnyű adatok tehát mindkét előjelet, valamint a nullát is megengedik.
+Ez az ellenpélda az összegzett, flavorra nem bontott bomlási forrásra vonatkozik,
+nem pedig arra az állításra, hogy tetszőleges flavor-felbontott megfigyelhető mennyiségek
+megegyeznének. Egy operátornorma nagyságot szolgáltat, nem irányultságot. A
+választott előjel és az újrafűtési történet a benchmark bemenetei,
+nem pedig a Casas--Ibarra paraméterezés által kiválasztottak.
+
+\section{Energiamegmaradó, flavorizált Boltzmann-újrafűtés és nem-minimális Higgs-rögzítés}
+\label{sec:boltzmann}
+% =============================================================================
+
+Mivel $N_1$ monokromatikusan keletkezik a $\phi \to N_1 N_1$ folyamaton keresztül $E_0 = \frac{1}{2}M_{\mathrm{inf}}$ energiával, és repülés közben bomlik el $\Gamma_{D,1}^{\mathrm{NT}} = \Gamma_{D,1}(2M_1/M_{\mathrm{inf}}) = 1{,}831\times 10^8\;\mathrm{GeV} \gg \Gamma_\phi^{\mathrm{tot}}$ rátával ($\Gamma_{D,1} = 5{,}137\times 10^8\;\mathrm{GeV}$), jóval a kinetikus termalizáció előtt, felírjuk a pontos, energiamegmaradó, 4-komponensű rendszert $\Delta N = \ln(a/a_{\mathrm{end}}) \in [0, 26]$ tartományon:
 \begin{align}
-\eta_B &= \mathbf{+6{,}106\times 10^{-10}}\quad\bigl(\text{szimmetrikus szfaleron } c_{\mathrm{sph}} = 28/79\text{ \cite{HarveyTurner1990}: }\mathbf{-0{,}23\% / -0{,}35\sigma}\bigr), \nonumber\\
-\eta_B &= \mathbf{+5{,}587\times 10^{-10}}\quad\bigl(\text{diffúzív crossover } c_{\mathrm{sph}} = 12/37\text{ \cite{DOnofrio2014}: }-8{,}7\%\bigr).
+\frac{\mathrm{d}\rho_\phi}{\mathrm{d}\Delta N} + 3\rho_\phi &= -\frac{\Gamma_\phi^{\mathrm{tot}}}{H}\,\rho_\phi, \qquad
+3M_{\mathrm{Pl}}^2 H^2 = \rho_\phi + \rho_{N_1} + \rho_r, \label{eq:boltz-phi}\\
+\frac{\mathrm{d}\rho_r}{\mathrm{d}\Delta N} + 4\rho_r &= (1 - \mathrm{BR}_{N_1})\frac{\Gamma_\phi^{\mathrm{tot}}}{H}\,\rho_\phi + \frac{M_{\mathrm{inf}}}{2}\,\mathcal{D}_{N_1}, \label{eq:boltz-rad}\\
+\frac{\mathrm{d}n_{N_1}}{\mathrm{d}\Delta N} + 3n_{N_1} &= 2\,\mathrm{BR}_{N_1}\frac{\Gamma_\phi^{\mathrm{tot}}}{H}\,\frac{\rho_\phi}{M_{\mathrm{inf}}} - \mathcal{D}_{N_1}, \qquad
+\mathcal{D}_{N_1} := \frac{\Gamma_{D,1}^{\mathrm{NT}}}{H}\,n_{N_1} - \frac{\Gamma_{D,1}\langle M_1/E\rangle_{\mathrm{th}}}{H}\,n_{N_1}^{\mathrm{eq}}, \label{eq:boltz-n1}\\
+\frac{\mathrm{d}n_{B-L}}{\mathrm{d}\Delta N} + 3n_{B-L} &= \varepsilon_1^{(B-L)}\,\mathcal{D}_{N_1} - \frac{\Gamma_W^{\mathrm{ID}} + \Gamma_W^{\Delta L=2}}{H}\,n_{B-L}, \label{eq:boltz-bl}
 \end{align}
-Végül a nem-minimális $-\xi_H R|H|^2$ Higgs-csatolás $\Gamma(\phi\to HH) = (1-6\xi_H)^2\Gamma_{HH}^{(0)}$ szerint skálázza a fő bomlási csatornát: konform $\xi_H = 1/6$ csatolásnál \cite{GorbunovTokareva2013} $\Gamma_{HH} = 0$, így $\mathrm{BR}(\phi\to N_1 N_1) = \mathbf{93{,}25\%}$-ra ugrik és $\eta_B = \mathbf{+52{,}19\times 10^{-10}}$ túltermelést okoz (\textbf{$+1\,151{,}7\sigma$ kizárás}), ezért a \texttt{Planck}-mérés $2\sigma$-n $\xi_H \in \mathbf{[-0{,}00184;\,+0{,}00256]}$ sávba rögzíti a csatolást (míg $\xi_H \in [-15;\,-5]$ $>120\sigma$-val elnyomja a $\phi\to N_1 N_1$ hozamot és $+3\text{--}4\sigma$-val túllövi $A_s$-t).
+ahol $\langle M_1/E\rangle_{\mathrm{th}} = K_1(z)/K_2(z)$ ($z := M_1/T$), $\Gamma_W^{\mathrm{ID}} = \frac{1}{2}(n_{N_1}^{\mathrm{eq}}/n_\ell^{\mathrm{eq}})\Gamma_{D,1}K_1(z)/K_2(z)$, és $\Gamma_W^{\Delta L=2} = \frac{2}{\pi^3}T^3(m_2^2+m_3^2)/v_H^4$.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.99\textwidth]{../figures/fig2_boltzmann_reheating_leptogenesis_and_cp_tests_hu.pdf}
-\caption{\textbf{Energiamegmaradó Reheating és Nem-Termikus $\phi \to N_1 N_1$ Leptogenezis ($k_{\mathrm{added}} = 0$).} \emph{A panel:} $\rho_\phi$, $\rho_r$ és $T(\Delta N)$ ($T_{\max} = 2{,}11\times 10^{12}\;\mathrm{GeV}$). \emph{B panel:} Az együttmozgó hozam befagyása $\mathbf{+6{,}106\times 10^{-10}}$-nél ($-0{,}35\sigma$). \emph{C panel:} Az $\eta_B(\eta_{\mathrm{CP}})$ görbe metszéspontja a \texttt{Planck 2018} sávval $u = \sqrt{3}/24$-nél.}
-\label{fig:hu-boltz}
+\caption{\textbf{Pontos, energiamegmaradó újrafűtés és nem-termikus $\phi \to N_1 N_1$ leptogenezis ($k_{\mathrm{added}} = 0$).} \emph{A panel:} $\rho_\phi$, $\rho_r$ és $T(\Delta N)$ fejlődése, amely $T_{\max} = 2{,}11\times 10^{12}\;\mathrm{GeV}$-nél tetőzik ($M_1/T_{\max} = 2{,}70$). \emph{B panel:} A simán változó, komozgó felhalmozódás, $\eta_B^{\mathrm{comov}}(\Delta N)$, amely $\mathbf{+6{,}106\times 10^{-10}}$-nél fagy be ($-0{,}35\sigma$ a \texttt{Planck 2018}-hoz képest $28/79$ esetén; $+5{,}587\times 10^{-10}$ a $12/37$ átmenetnél). \emph{C panel:} Az $\eta_B(\eta_{\mathrm{CP}})$ metszéspontja a \texttt{Planck 2018}-cal $u = \sqrt{3}/24 = 0{,}07217$-nél.}
+\label{fig:boltzmann}
 \end{figure}
 
+A Boltzmann-egyenletek \eqref{eq:boltz-phi}--\eqref{eq:boltz-bl} merev Radau-integrálása (\ref{fig:boltzmann}. ábra) $T_{\max} = 2{,}110\times 10^{12}\;\mathrm{GeV}$ értéket ad ($M_1/T_{\max} = 2{,}70$), ami az összesített kimosódást mindössze $\mathbf{0{,}057\%}$-ra szorítja le, és $Y_{B-L}^{\mathrm{final}} = +2{,}4473\times 10^{-10}$ értéket fagyaszt be — pontos egyezésben az analitikus instantán becsléssel, $Y_{B-L}^{\mathrm{inst}} = \frac{3}{2}\mathrm{BR}_{N_1}\varepsilon_1^{(B-L)}(T_{\mathrm{rh}}/M_{\mathrm{inf}}) = 2{,}607\times 10^{-10}$, szorozva a nem-instantán entrópiainjekciós faktorral, $0{,}9387$. Mivel az újrafűtés $T_{\mathrm{rh}} = 5{,}13\times 10^9\;\mathrm{GeV}$-től egészen $T_{\max} = 2{,}11\times 10^{12}\;\mathrm{GeV}$-ig terjed \cite{Abada2006,Nardi2006}, \texttt{SymPy}-ban megoldjuk a teljes SM Yukawa-, elektrogyenge/QCD szfaleron- és hipertöltés kémiai potenciál lineáris rendszereket, $2(\mu_{\ell_\alpha}+\mu_H) = \sum_\beta C_{\alpha\beta}^{(\ell+H)}\Delta_\beta$ ($\Delta_\alpha := B/3 - L_\alpha$, beleértve a Higgs kémiai potenciált $\mu_H$ a $\mu_{\ell_\alpha}$ mellett, valamint a szimmetrikus, off-diagonális Weinberg $\Delta L = 2$ kimosódási tenzort, $W_{\alpha\beta}^{\Delta L=2} = |M_{\nu,\alpha\beta}|^2/\sum_i m_{\nu_i}^2$, $(0{,}0308, 0{,}4846, 0{,}4846)$ sorösszegekkel) \emph{mindkét} esetre: a fizikailag aktív $T \in [10^9, 10^{11}]\;\mathrm{GeV}$ tartományban érvényes 2-flavoros ($\alpha_\perp = e+\mu, \tau$) rezsimre, $C^{(2,\ell+H)} = \bigl(\begin{smallmatrix}-311/316 & -6/79\\ -6/79 & -66/79\end{smallmatrix}\bigr)$, és a $T \le 10^9\;\mathrm{GeV}$ 3-flavoros ($e,\mu,\tau$) rezsimre, $C_{ee}^{(3,\ell+H)} = -339/358$, $C_{\mu\mu}^{(3,\ell+H)} = C_{\tau\tau}^{(3,\ell+H)} = -422/537$ \cite{Nardi2006}. A kanonikus $P_{\mathrm{Maj}} = \mathbf{I}$ esetben $\sum_\alpha \varepsilon_{1,\alpha}^{(B-L)} = (-1{,}636 + 7{,}973 + 2{,}133)\times 10^{-5} \equiv +8{,}4705\times 10^{-5}$ (és tetszőleges relatív Majorana-fázisok mellett $\sum_\alpha \varepsilon_{1,\alpha}^{(B-L)}$ pontos marad, miközben $\eta_B$ mindössze $< 0{,}02\%$-kal változik): mivel a kimosódás $0{,}057\%$, a két flavor-hálózat öt szignifikáns jegyig megegyezik, $\eta_B$-t csupán $\mathbf{+0{,}027\%}$-kal ($\eta_B^{\mathrm{2\text{-}flav}} = +6{,}1076\times 10^{-10}$) és $\mathbf{+0{,}028\%}$-kal ($\eta_B^{\mathrm{3\text{-}flav}} = +6{,}1076\times 10^{-10}$, $-0{,}31\sigma$ a \texttt{Planck 2018}-hoz képest) tolva el! A $s_0/n_{\gamma,0} = 7{,}0394$ faktoron keresztüli átváltás a következőt adja:
+\begin{align}
+\eta_B &= \mathbf{+6{,}106\times 10^{-10}}\quad\bigl(\text{szimmetrikus szfaleron } c_{\mathrm{sph}} = 28/79\text{ \cite{HarveyTurner1990}: }\mathbf{-0{,}23\% / -0{,}35\sigma}\text{ a \texttt{Planck}-hoz képest}\bigr), \nonumber\\
+\eta_B &= \mathbf{+5{,}587\times 10^{-10}}\quad\bigl(\text{diffúz átmenet } c_{\mathrm{sph}} = 12/37\text{ \cite{DOnofrio2014}: }-8{,}7\%\bigr),
+\label{eq:eta-b-final}
+\end{align}
+míg $\eta_{\mathrm{CP}} = \ln(1 + u)$ $+5{,}904\times 10^{-10}$ értéket ad ($-3{,}5\%$). Végezetül, a nem minimális SM Higgs-csatolás $-\xi_H R|H|^2$ változtatása $\Gamma(\phi \to HH) = (1 - 6\xi_H)^2\Gamma_{HH}^{(0)}$ szerint skálázza a bomlási szélességet, miközben $\Gamma_{VV}$-t és $\Gamma_{N_1 N_1}$-et változatlanul hagyja: konform csatolásnál, $\xi_H = 1/6$ \cite{GorbunovTokareva2013}, $\Gamma_{HH}$ eltűnik, ami $\mathrm{BR}(\phi \to N_1 N_1)$-t $\mathbf{93{,}25\%}$-ra növeli, és $\eta_B = \mathbf{+52{,}19\times 10^{-10}}$ túltermelést okoz (\textbf{kizárva $+1\,151{,}7\sigma$-nál}), így a \texttt{Planck} $\eta_B = (6{,}12 \pm 0{,}04)\times 10^{-10}$ mérése $\xi_H \in \mathbf{[-0{,}00184,\; +0{,}00256]}$ tartományra szorítja $2\sigma$-n ($|\Delta n_s| < 4\times 10^{-6}$). Ezzel szemben a nagy negatív $\xi_H \in [-15, -5]$ érték a spontán barogenezist aktiválja ($c_\theta \in [0{,}10, 0{,}81]$), de csak a $\phi \to N_1 N_1$ hozamok elnyomásának árán ($\eta_B \in [0{,}20, 1{,}31]\times 10^{-10}$, $>120\sigma$ deficit), és $N_*$-ot $+1{,}14\text{--}1{,}50$ e-folddal növeli ($+3\text{--}4\sigma$ $A_s$ túllövés), ami megerősíti, hogy $\xi_H = 0$ az egyedüli önkonzisztens minimális ág.
+
 % =============================================================================
-\section{Négykísérletes Falszifikációs Mátrix}
+\paragraph{A szupernyom hatóköre.}
+A megadott leszámlálási szabály szerint $d_A-2d_S=N^2-4N+2$; például
+$N=5$ esetén az értéke $+7$. Az előjele megkülönbözteti a bemutatott $N=3$
+és $N=4$ összehasonlító értékeket, de nem jelöli ki egyértelműen $N=4$-et
+az összes egész szám közül, és nem rögzíti a fizikai renormálási előírást sem.
+
+\section{Együttes négy-kísérletes cáfolási mátrix és konklúzió}
 \label{sec:conclusion}
 % =============================================================================
 
 \begin{table}[htbp]
 \centering
-\caption{Korrelált előrejelzések és döntő cáfolati küszöbök ($k_{\mathrm{added}} = 0$).}
-\label{tab:hu-fals}
+\caption{Korrelált, prospektív cáfolási küszöbök a CMB polarizáció, a gyorsítós neutrínó-oszcilláció, a neutron EDM, valamint a neutrínó nélküli kettős béta-bomlás / kozmológiai neutrínótömeg mérései között.}
+\label{tab:falsification}
 \vspace{0.35em}
 \footnotesize
 \begin{tabularx}{\textwidth}{ll>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
 \toprule
-Kapu & Célkísérletek & Rögzített előrejelzés ($k_{\mathrm{added}} = 0$) & Döntő cáfolati küszöb \\
+Küszöb & Célkísérletek & Kondicionális referenciaérték & Javasolt elvetési kritérium \\
 \midrule
-\textbf{F1 (CMB $B$-módus)} & \texttt{LiteBIRD} \cite{LiteBIRD2023}, \texttt{CMB-S4}, \texttt{SO} & $r = 0{,}00426$, $n_s = 0{,}9620$ (I.\ presk.) & Cáfolva, ha $r > 0{,}012$ vagy $r < 0{,}0015$ ($\ge 5\sigma$), ill.\ $|\alpha_s| > 0{,}015$. \\
-\textbf{F2 (Leptonikus $CP$)} & \texttt{DUNE}, \texttt{Hyper-Kamiokande} & Normál sorrend ($m_1 = 0$), $\delta_{\mathrm{CP}}^{\mathrm{PMNS}} \approx -90^\circ$ & Cáfolva fordított sorrend (IO) vagy $\sin\delta_{\mathrm{CP}}^{\mathrm{PMNS}} > 0$ ($\ge 5\sigma$) esetén. \\
-\textbf{F3 (Erős $CP$)} & \texttt{n2EDM} (PSI) & $\bar{\theta}_{\mathrm{QCD}}^{\mathrm{tree}} = 0$, $|d_n| \sim 10^{-31}\,e\cdot\mathrm{cm}$ (axion nélkül) & Cáfolva, ha $|d_n| > 10^{-28}\,e\cdot\mathrm{cm}$ TeV-es új fizika nélkül. \\
-\textbf{F4 ($0\nu\beta\beta$ és $\sum m_\nu$)} & \texttt{LEGEND-1000}, \texttt{DESI}/\texttt{Euclid} & $\sum m_\nu = 59{,}2\;\mathrm{meV}$, $m_{\beta\beta} = 1{,}48\;\mathrm{meV}$ ($P_{\mathrm{Maj}} = \mathbf{I}$; $[1{,}48;\,3{,}76]\;\mathrm{meV}$ Majorana-sáv) & Cáfolva, ha $m_{\beta\beta} > 15\;\mathrm{meV}$ vagy modellfüggetlen $\sum m_\nu < 45\;\mathrm{meV}$ \cite{DESIDR2_2025}. \\
+\textbf{F1 (CMB $B$-módusok)} & \texttt{LiteBIRD} \cite{LiteBIRD2023}, \texttt{CMB-S4}, \texttt{SO} & $r = 0{,}00404$, $n_s = 0{,}9625$ (I. előírás) & Cáfolva, ha $r > 0{,}012$ vagy $r < 0{,}0015$ ($\ge 5\sigma$), vagy $|\alpha_s| > 0{,}015$. \\
+\textbf{F2 (Leptonikus $CP$)} & \texttt{DUNE}, \texttt{Hyper-Kamiokande} & Normál rendezés ($m_1 = 0$), $\delta_{\mathrm{CP}}^{\mathrm{PMNS}} \approx -90^\circ$ & Cáfolva, ha az Inverz rendezés áll fenn, vagy $\sin\delta_{\mathrm{CP}}^{\mathrm{PMNS}} > 0$ $\ge 5\sigma$ szinten. \\
+\textbf{F3 (Erős $CP$)} & \texttt{n2EDM} (PSI) & $\bar{\theta}_{\mathrm{QCD}}^{\mathrm{tree}} = 0$, $|d_n| \sim 10^{-31}\,e\cdot\mathrm{cm}$ (nincs axion) & Cáfolva, ha $|d_n| > 10^{-28}\,e\cdot\mathrm{cm}$ BSM TeV-skálájú források nélkül. \\
+\textbf{F4 ($0\nu\beta\beta$ és $\sum m_\nu$)} & \texttt{LEGEND-1000}, \texttt{DESI}/\texttt{Euclid} & $\sum m_\nu = 59{,}2\;\mathrm{meV}$, $m_{\beta\beta} = 1{,}48\;\mathrm{meV}$ ($P_{\mathrm{Maj}} = \mathbf{I}$; $[1{,}48, 3{,}76]\;\mathrm{meV}$ Majorana-sáv) & Cáfolva, ha $m_{\beta\beta} > 15\;\mathrm{meV}$ vagy a modellfüggetlen $\sum m_\nu < 45\;\mathrm{meV}$. \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Minden szimbolikus és numerikus eredmény $\sim 14\;\mathrm{s}$ alatt reprodukálható a \path{verify_paper24_starobinsky_seesaw_leptogenesis.py} (\texttt{v1.2.0}) szkripttel (\href{https://doi.org/10.5281/zenodo.24380371}{doi:10.5281/zenodo.24380371}); a fizikai megvalósulás a \texttt{BC-UV-CW} peremfeltételtől és a \ref{tab:hu-fals}.\ Táblázat jövőbeli méréseitől függ.
+A \textbf{F4} küszöbbel kapcsolatban megjegyzendő, hogy bár a lapos-$\Lambda\mathrm{CDM}$ illesztések a \texttt{DESI DR2 + CMB} adatokra $\sum m_\nu < 64\;\mathrm{meV}$ ($95\%$ CL) felső korlátot szorítanak \cite{DESIDR2_2025}, a késői időkbeli üreg-óra inhomogenitás vagy a dinamikus expanzió ezt a korlátot $100\;\mathrm{meV}$ fölé lazítja, így a földi oszcillációs rendezés és a \texttt{LEGEND-1000} döntő jelentőségűvé válik.
+
+\paragraph{Módszertani hatókör és reprodukálhatóság.}
+Minden szimbolikus (\texttt{SymPy}) és merev numerikus (\texttt{SciPy DOP853/Radau}) számítást $\sim 14\;\mathrm{s}$ alatt reprodukál a \path{verify_paper24_starobinsky_seesaw_leptogenesis.py} (\texttt{v1.2.0}) szkript, amely tartósan archiválva van itt: \href{https://doi.org/10.5281/zenodo.24380371}{doi:10.5281/zenodo.24380371}. A természetben való fizikai megvalósulás feltételesen függ a \texttt{BC-UV-CW}-től, és a Táblázat~\ref{tab:falsification}-ban szereplő vak kísérleti tesztekre vár.
 
 \begingroup\small
 \begin{thebibliography}{99}
-\bibitem{Starobinsky1980} A.~A.~Starobinsky, Phys.\ Lett.\ B \textbf{91}, 99 (1980).
-\bibitem{MukhanovChibisov1981} V.~F.~Mukhanov és G.~V.~Chibisov, JETP Lett.\ \textbf{33}, 532 (1981).
-\bibitem{FukugitaYanagida1986} M.~Fukugita és T.~Yanagida, Phys.\ Lett.\ B \textbf{174}, 45 (1986).
-\bibitem{BuchmullerDiBariPlumacher2005} W.~Buchm\"uller, P.~Di~Bari és M.~Pl\"umacher, Annals Phys.\ \textbf{315}, 305 (2005).
-\bibitem{Planck2018Inflation} Planck Collaboration (Y.~Akrami \textit{et al.}), Astron.\ Astrophys.\ \textbf{641}, A10 (2020).
-\bibitem{BICEPKeck2021} BICEP/Keck Collaboration (P.~A.~R.~Ade \textit{et al.}), Phys.\ Rev.\ Lett.\ \textbf{127}, 151301 (2021).
-\bibitem{GorbunovPanin2011} D.~S.~Gorbunov és A.~G.~Panin, Phys.\ Lett.\ B \textbf{700}, 157 (2011).
-\bibitem{Watanabe2011} Y.~Watanabe, Phys.\ Rev.\ D \textbf{83}, 043511 (2011).
-\bibitem{GorbunovTokareva2013} D.~S.~Gorbunov és A.~G.~Tokareva, JCAP \textbf{12}, 021 (2013).
-\bibitem{Abel2020nEDM} C.~Abel \textit{et al.} (nEDM Collaboration), Phys.\ Rev.\ Lett.\ \textbf{124}, 081803 (2020).
-\bibitem{Olcsak2026Zenodo} J.~Olcsak, Zenodo Archive (2026), \href{https://doi.org/10.5281/zenodo.24305022}{doi:10.5281/zenodo.24305022}.
-\bibitem{Esteban2024NuFIT6} I.~Esteban \textit{et al.}, JHEP \textbf{12}, 216 (2024).
-\bibitem{BirrellDavies1982} N.~D.~Birrell és P.~C.~W.~Davies, \textit{Quantum Fields in Curved Space} (Cambridge Univ.\ Press, 1982).
-\bibitem{ShaposhnikovZenhausern2009} M.~Shaposhnikov és D.~Zenh\"ausern, Phys.\ Lett.\ B \textbf{671}, 187 (2009); F.~Bezrukov és M.~Shaposhnikov, JHEP \textbf{07}, 089 (2009).
-\bibitem{ColemanWeinberg1973} S.~R.~Coleman és E.~J.~Weinberg, Phys.\ Rev.\ D \textbf{7}, 1888 (1973).
-\bibitem{GildenerWeinberg1976} E.~Gildener és S.~Weinberg, Phys.\ Rev.\ D \textbf{13}, 3333 (1976).
-\bibitem{BezrukovShaposhnikov2008} F.~L.~Bezrukov és M.~Shaposhnikov, Phys.\ Lett.\ B \textbf{659}, 703 (2008).
-\bibitem{LiddleLeach2003} A.~R.~Liddle és S.~M.~Leach, Phys.\ Rev.\ D \textbf{68}, 103503 (2003).
-\bibitem{StewartLyth1993} E.~D.~Stewart és D.~H.~Lyth, Phys.\ Lett.\ B \textbf{302}, 171 (1993).
-\bibitem{ACTDR6_2025} T.~Louis \textit{et al.} (ACT Collaboration), arXiv:2503.14452 (2025); E.~Calabrese \textit{et al.}, arXiv:2503.14454 (2025).
-\bibitem{EllisGaillard1979} J.~R.~Ellis és M.~K.~Gaillard, Nucl.\ Phys.\ B \textbf{150}, 141 (1979).
-\bibitem{CohenKaplan1987} A.~G.~Cohen és D.~B.~Kaplan, Phys.\ Lett.\ B \textbf{199}, 251 (1987).
-\bibitem{CasasIbarra2001} J.~A.~Casas és A.~Ibarra, Nucl.\ Phys.\ B \textbf{618}, 171 (2001).
-\bibitem{IbarraRoss2004} A.~Ibarra és G.~G.~Ross, Phys.\ Lett.\ B \textbf{591}, 285 (2004).
-\bibitem{CoviRouletVissani1996} L.~Covi, E.~Roulet és F.~Vissani, Phys.\ Lett.\ B \textbf{384}, 169 (1996).
-\bibitem{Abada2006} A.~Abada \textit{et al.}, JCAP \textbf{04}, 004 (2006).
-\bibitem{Nardi2006} E.~Nardi, Y.~Nir, E.~Roulet és J.~Racker, JHEP \textbf{01}, 164 (2006).
-\bibitem{HarveyTurner1990} J.~A.~Harvey és M.~S.~Turner, Phys.\ Rev.\ D \textbf{42}, 3344 (1990).
-\bibitem{DOnofrio2014} M.~D'Onofrio, K.~Rummukainen és A.~Tranberg, Phys.\ Rev.\ Lett.\ \textbf{113}, 141602 (2014).
-\bibitem{LiteBIRD2023} LiteBIRD Collaboration (E.~Allys \textit{et al.}), PTEP \textbf{2023}, 042F01 (2023).
-\bibitem{DESIDR2_2025} DESI Collaboration (M.~Abdul-Karim \textit{et al.}), Phys.\ Rev.\ D \textbf{112}, 083515 (2025).
+\bibitem{Starobinsky1980} A.~A.~Starobinsky, \textit{A new type of isotropic cosmological models without singularity}, Phys.\ Lett.\ B \textbf{91}, 99 (1980).
+\bibitem{MukhanovChibisov1981} V.~F.~Mukhanov and G.~V.~Chibisov, \textit{Quantum fluctuations and a nonsingular universe}, JETP Lett.\ \textbf{33}, 532 (1981).
+\bibitem{FukugitaYanagida1986} M.~Fukugita and T.~Yanagida, \textit{Baryogenesis without grand unification}, Phys.\ Lett.\ B \textbf{174}, 45 (1986).
+\bibitem{BuchmullerDiBariPlumacher2005} W.~Buchm\"uller, P.~Di~Bari, and M.~Pl\"umacher, \textit{Leptogenesis for pedestrians}, Annals Phys.\ \textbf{315}, 305 (2005).
+\bibitem{Planck2018Inflation} Planck Collaboration (Y.~Akrami \textit{et al.}), \textit{Planck 2018 results.\ X.\ Constraints on inflation}, Astron.\ Astrophys.\ \textbf{641}, A10 (2020).
+\bibitem{BICEPKeck2021} BICEP/Keck Collaboration (P.~A.~R.~Ade \textit{et al.}), \textit{Improved constraints on primordial gravitational waves through the 2018 observing season}, Phys.\ Rev.\ Lett.\ \textbf{127}, 151301 (2021).
+\bibitem{GorbunovPanin2011} D.~S.~Gorbunov and A.~G.~Panin, \textit{Scalaron the mighty: producing dark matter and baryon asymmetry at reheating}, Phys.\ Lett.\ B \textbf{700}, 157 (2011).
+\bibitem{Watanabe2011} Y.~Watanabe, \textit{Rate of gravitational inflaton decay via gauge trace anomaly}, Phys.\ Rev.\ D \textbf{83}, 043511 (2011).
+\bibitem{GorbunovTokareva2013} D.~S.~Gorbunov and A.~G.~Tokareva, \textit{$R^2$-inflation with conformal SM Higgs field}, JCAP \textbf{12}, 021 (2013).
+\bibitem{Abel2020nEDM} C.~Abel \textit{et al.} (nEDM Collaboration), \textit{Measurement of the permanent electric dipole moment of the neutron}, Phys.\ Rev.\ Lett.\ \textbf{124}, 081803 (2020).
+\bibitem{Olcsak2026Zenodo} J.~Olcsak, \textit{Simplicial-Clifford Foundations, Black-Hole Bounce Duality, and Standalone Verification Suite}, Zenodo Archive (2026), \href{https://doi.org/10.5281/zenodo.24305022}{doi:10.5281/zenodo.24305022}.
+\bibitem{Esteban2024NuFIT6} I.~Esteban \textit{et al.}, \textit{NuFIT 6.0: updated global analysis of three-flavor neutrino oscillations}, JHEP \textbf{12}, 216 (2024).
+\bibitem{BirrellDavies1982} N.~D.~Birrell and P.~C.~W.~Davies, \textit{Quantum Fields in Curved Space} (Cambridge Univ.\ Press, 1982).
+\bibitem{ShaposhnikovZenhausern2009} M.~Shaposhnikov and D.~Zenh\"ausern, \textit{Scale invariance, unimodular gravity and dark energy}, Phys.\ Lett.\ B \textbf{671}, 187 (2009); F.~Bezrukov and M.~Shaposhnikov, JHEP \textbf{07}, 089 (2009).
+\bibitem{ColemanWeinberg1973} S.~R.~Coleman and E.~J.~Weinberg, \textit{Radiative corrections as the origin of spontaneous symmetry breaking}, Phys.\ Rev.\ D \textbf{7}, 1888 (1973).
+\bibitem{GildenerWeinberg1976} E.~Gildener and S.~Weinberg, \textit{Symmetry breaking and scalar bosons}, Phys.\ Rev.\ D \textbf{13}, 3333 (1976).
+\bibitem{BezrukovShaposhnikov2008} F.~L.~Bezrukov and M.~Shaposhnikov, \textit{The Standard Model Higgs boson as the inflaton}, Phys.\ Lett.\ B \textbf{659}, 703 (2008).
+\bibitem{LiddleLeach2003} A.~R.~Liddle and S.~M.~Leach, \textit{How long before the end of inflation were observable perturbations produced?}, Phys.\ Rev.\ D \textbf{68}, 103503 (2003).
+\bibitem{StewartLyth1993} E.~D.~Stewart and D.~H.~Lyth, \textit{A more accurate analytic calculation of the spectrum of cosmological perturbations produced during inflation}, Phys.\ Lett.\ B \textbf{302}, 171 (1993).
+\bibitem{ACTDR6_2025} T.~Louis \textit{et al.} (ACT Collaboration), \textit{The Atacama Cosmology Telescope: DR6 power spectra, likelihoods and $\Lambda$CDM parameters}, arXiv:2503.14452 (2025); E.~Calabrese \textit{et al.}, arXiv:2503.14454 (2025).
+\bibitem{EllisGaillard1979} J.~R.~Ellis and M.~K.~Gaillard, \textit{Strong and weak CP violation}, Nucl.\ Phys.\ B \textbf{150}, 141 (1979).
+\bibitem{CohenKaplan1987} A.~G.~Cohen and D.~B.~Kaplan, \textit{Thermodynamic generation of the baryon asymmetry}, Phys.\ Lett.\ B \textbf{199}, 251 (1987).
+\bibitem{CasasIbarra2001} J.~A.~Casas and A.~Ibarra, \textit{Oscillating neutrinos and $\mu \to e, \gamma$}, Nucl.\ Phys.\ B \textbf{618}, 171 (2001).
+\bibitem{IbarraRoss2004} A.~Ibarra and G.~G.~Ross, \textit{Neutrino phenomenology: The case of two right-handed neutrinos}, Phys.\ Lett.\ B \textbf{591}, 285 (2004).
+\bibitem{CoviRouletVissani1996} L.~Covi, E.~Roulet, and F.~Vissani, \textit{CP violating decays in leptogenesis scenarios}, Phys.\ Lett.\ B \textbf{384}, 169 (1996).
+\bibitem{Abada2006} A.~Abada, S.~Davidson, F.-X.~Josse-Michaux, M.~Losada, and A.~Riotto, \textit{Flavour issues in leptogenesis}, JCAP \textbf{04}, 004 (2006).
+\bibitem{Nardi2006} E.~Nardi, Y.~Nir, E.~Roulet, and J.~Racker, \textit{The importance of flavor in leptogenesis}, JHEP \textbf{01}, 164 (2006).
+\bibitem{HarveyTurner1990} J.~A.~Harvey and M.~S.~Turner, \textit{Cosmological baryon and lepton number in the presence of electroweak fermion-number violation}, Phys.\ Rev.\ D \textbf{42}, 3344 (1990).
+\bibitem{DOnofrio2014} M.~D'Onofrio, K.~Rummukainen, and A.~Tranberg, \textit{Sphaleron rate in the minimal Standard Model}, Phys.\ Rev.\ Lett.\ \textbf{113}, 141602 (2014).
+\bibitem{LiteBIRD2023} LiteBIRD Collaboration (E.~Allys \textit{et al.}), \textit{Probing cosmic inflation with LiteBIRD}, Prog.\ Theor.\ Exp.\ Phys.\ \textbf{2023}, 042F01 (2023).
+\bibitem{DESIDR2_2025} DESI Collaboration (M.~Abdul-Karim \textit{et al.}), \textit{DESI DR2 results II: Measurements of baryon acoustic oscillations and cosmological constraints}, Phys.\ Rev.\ D \textbf{112}, 083515 (2025).
 \end{thebibliography}
 \endgroup
 

@@ -112,8 +112,12 @@ def compute_inflation_and_boltzmann():
         e1 = 0.5 * xpv_f ** 2
         xpps = -(3.0 - e1) * (xpv_f + dlnv_dx(xv_f))
         e2 = 2.0 * (xpps / xpv_f)
-        ns = 1.0 - 2.0 * e1 - e2 - 2.0 * (e1 ** 2) - (2.0 * c_sl + 3.0) * e1 * e2
-        rv = 16.0 * e1 * (1.0 - c_sl * e2)
+        # 2026-11-29 audit (N5): complete second-order Hubble-flow expressions with eps3 = d ln(eps2)/dN.
+        d2lnv = (dlnv_dx(xv_f + 1.0e-5) - dlnv_dx(xv_f - 1.0e-5)) / 2.0e-5
+        xppps = (xpv_f * xpps) * (xpv_f + dlnv_dx(xv_f)) - (3.0 - e1) * (xpps + d2lnv * xpv_f)
+        e3 = 2.0 * (xppps / xpv_f - (xpps / xpv_f) ** 2) / e2
+        ns = 1.0 - 2.0 * e1 - e2 - 2.0 * (e1 ** 2) - (2.0 * c_sl + 3.0) * e1 * e2 - c_sl * e2 * e3
+        rv = 16.0 * e1 * (1.0 + c_sl * e2)
         return xv_f, ns, rv
 
     x_star, ns_star, r_star = ns_r_at_efolds(n_star)
@@ -303,7 +307,7 @@ def make_figure_1(data: dict, lang: str) -> None:
     ax2.fill_between(ns_grid, 0.0, r_68, color="#60A5FA", alpha=0.45, label=(
         "Planck 2018 + BICEP/Keck (68% CL)" if lang == "en" else "Planck 2018 + BICEP/Keck (68% CL)"
     ))
-    ax2.axhspan(0.00426 - 0.0010, 0.00426 + 0.0010, color="#FDE68A", alpha=0.55, label=(
+    ax2.axhspan(data["r_star"] - 0.0010, data["r_star"] + 0.0010, color="#FDE68A", alpha=0.55, label=(
         r"LiteBIRD / CMB-S4 $\pm 1\sigma(r)$ Target Band" if lang == "en" else r"LiteBIRD / CMB-S4 $\pm 1\sigma(r)$ cél-sáv"
     ))
     ax2.plot(data["ns_curve"], data["r_curve"], color="#1E293B", lw=2.0, ls="-", label=(
@@ -313,9 +317,9 @@ def make_figure_1(data: dict, lang: str) -> None:
     ns_lbl = f"{data['ns_star']:.4f}" if lang == "en" else f"{data['ns_star']:.4f}".replace(".", "{,}")
     r_lbl = f"{data['r_star']:.5f}" if lang == "en" else f"{data['r_star']:.5f}".replace(".", "{,}")
     ax2.scatter([data["ns_star"]], [data["r_star"]], color="#DC2626", marker="*", s=230, zorder=6, label=(
-        f"Zero-Parameter Prediction ($N_*={nstar_lbl}$):\n$n_s={ns_lbl},\\; r={r_lbl}$"
+        f"Conditional Benchmark ($N_*={nstar_lbl}$):\n$n_s={ns_lbl},\\; r={r_lbl}$"
         if lang == "en" else
-        f"Paramétermentes előrejelzés ($N_*={nstar_lbl}$):\n$n_s={ns_lbl},\\; r={r_lbl}$"
+        f"Feltételes referenciapont ($N_*={nstar_lbl}$):\n$n_s={ns_lbl},\\; r={r_lbl}$"
     ))
 
     if lang == "en":
